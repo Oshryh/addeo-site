@@ -1017,7 +1017,8 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     if(!FORM_ENDPOINT){showPrepared(text,ty);return}
     if(document.getElementById('f-hp').value){return}
     var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Sending...';
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},15000):0;
+    fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:''),_template:'table',_captcha:'false'})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw new Error('not sent');return j})})
     .then(function(){
@@ -1028,7 +1029,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       ready.hidden=false;form.reset();ready.scrollIntoView({behavior:'smooth',block:'nearest'});
     }).catch(function(){
       showPrepared(text,ty,'Sorry, your enquiry did not send. Please copy it into an email to <b>info@addeo.co.uk</b>, or phone <b>+44 7470 939504</b>.');
-    }).then(function(){btn.disabled=false;btn.textContent='Send enquiry'});
+    }).then(function(){clearTimeout(to);btn.disabled=false;btn.textContent='Send enquiry'});
   });
   document.getElementById('copyBtn').addEventListener('click',function(){
     var note=document.getElementById('copyNote'),t=document.getElementById('readyText').textContent;
