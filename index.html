@@ -396,6 +396,22 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   .why .lead>img{display:none}
   .faq .call{display:none}
   .fgrid>div:nth-child(2),.fgrid>div:nth-child(3){display:none}
+
+  /* Top bar: one short line (emergency + number); address and email stay in the contact section and footer */
+  .topbar .lg{display:none}
+  .topbar .wrap>span:last-child{display:none}
+  .topbar .wrap{padding-block:6px;justify-content:flex-start}
+  .topbar .live{font-size:.84rem}
+
+  /* Programme chart: fit the screen instead of scrolling sideways. Label above, bar full width underneath. */
+  .chart{min-width:0}
+  .axis,.row{grid-template-columns:minmax(0,1fr)}
+  .axis>span:first-child{display:none}
+  .row{padding-top:6px;min-height:0}
+  .track{min-height:34px}
+  .tog{padding:6px 0}
+  .bar{height:24px}
+  .chart-hint{display:none}
 }
 </style>
 </head>
@@ -404,7 +420,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 
 <div class="topbar">
   <div class="wrap">
-    <span class="live"><i class="dot" aria-hidden="true"></i><b>Emergency call-out, 7 days a week:</b> <a href="tel:+447470939504">+44 7470 939504</a></span>
+    <span class="live"><i class="dot" aria-hidden="true"></i><b>Emergency<span class="lg"> call-out,</span> 7 days a week:</b> <a href="tel:+447470939504">+44 7470 939504</a></span>
     <span>10 Boone Street, London, UK &nbsp;·&nbsp; <a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></span>
   </div>
 </div>
@@ -451,7 +467,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     </div>
 
     <div class="sos-hero">
-      <div class="txt"><b><i class="dot" aria-hidden="true"></i>Burst pipe? Power out? Heating or A/C down?</b><span class="sub">We attend emergencies 7 days a week. Call, and we will get an engineer to you.</span></div>
+      <div class="txt"><b><i class="dot" aria-hidden="true"></i>Burst pipe? Power out? Heating or air conditioning down?</b><span class="sub">Emergency call-out is available 7 days a week. Call, and we will arrange for an engineer to attend.</span></div>
       <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +44 7470 939504</a>
     </div>
 
@@ -466,7 +482,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     <div class="stats">
       <div><b>26<i>+</i></b><span>Years in business</span></div>
       <div><b>537</b><span>Projects completed</span></div>
-      <div><b>2.8<i>K</i></b><span>Customers served</span></div>
+      <div><b>2,800<i>+</i></b><span>Customers served</span></div>
       <div><b>2<i>+</i></b><span>Branches</span></div>
     </div>
   </div>
@@ -478,10 +494,10 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     <div class="sec-head">
       <h2>Something has gone wrong? Call now. We are on call 7 days a week.</h2>
       <div>
-        <p>Burst pipes, power cuts, failed heating and break-ins do not wait for office hours, and neither do we. One call gets an engineer on the way. The same team can make it safe straight away and repair it properly afterwards, so you are not chasing a different contractor for each part of the fix.</p>
+        <p>Burst pipes, power cuts, failed heating and break-ins are urgent, so we run an emergency call-out service 7 days a week. Call us and we will arrange for an engineer to attend. The same team can make it safe and repair it properly afterwards, so you are not chasing a different contractor for each part of the fix.</p>
         <div class="sos-call">
           <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +44 7470 939504</a>
-          <small>Open 7 days a week</small>
+          <small>Emergency call-out available 7 days a week</small>
         </div>
       </div>
     </div>
@@ -527,10 +543,10 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     </div>
 
     <div class="steps">
-      <div class="step"><span class="mono">Step 1</span><h3>Free consultation</h3><p>Tell us about the project. We arrange a site visit and give you an accurate quote at no cost.</p></div>
+      <div class="step"><span class="mono">Step 1</span><h3>Free consultation</h3><p>Tell us about the project. We arrange a site visit and give you a clear quote at no cost.</p></div>
       <div class="step"><span class="mono">Step 2</span><h3>Plan and schedule</h3><p>We assess scope and complexity, then give you a detailed schedule that covers every trade involved.</p></div>
       <div class="step"><span class="mono">Step 3</span><h3>Build</h3><p>The trades work in sequence on one programme, and we keep you informed throughout the process.</p></div>
-      <div class="step"><span class="mono">Step 4</span><h3>Handover and warranty</h3><p>We finish clean and explain how to maintain the work. Completed projects carry a warranty, with terms that depend on the type of work.</p></div>
+      <div class="step"><span class="mono">Step 4</span><h3>Handover and warranty</h3><p>We leave the site clean and explain how to maintain the work. Completed projects carry a warranty, with terms that depend on the type of work.</p></div>
     </div>
   </div>
 </section>
@@ -612,14 +628,14 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         <figure><img src="img/shopfitting.jpg" alt="A commercial unit mid fit-out with ladders and new timber wall panelling" width="483" height="289" loading="lazy"></figure>
         <div>
           <h3>Shop fitting</h3>
-          <p>Retail and commercial interiors built to open on time. Joinery, partitions and finishes run in step with the electrics, lighting and air conditioning.</p>
+          <p>Retail and commercial interiors planned around your opening date. Joinery, partitions and finishes run in step with the electrics, lighting and air conditioning.</p>
           <ul class="covers">
             <li>Retail and commercial fit-outs</li>
             <li>Partitions, shelving and joinery</li>
-            <li>Lighting and power coordinated in</li>
+            <li>Lighting and power coordinated with the fit-out</li>
             <li>Air conditioning for the new layout</li>
             <li>Finishing and final checks</li>
-            <li>One programme to opening day</li>
+            <li>One programme through to opening day</li>
           </ul>
         </div>
       </article>
@@ -679,7 +695,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   <div class="wrap">
     <div class="sec-head">
       <h2>One team, every trade</h2>
-      <p>Filter by trade, or look at the whole mix. This is what working across construction, plumbing, electrical, HVAC and shop fitting looks like on real sites.</p>
+      <p>Filter by trade, or look at the whole mix. This is what working across construction, plumbing, electrical, HVAC and shop fitting looks like.</p>
     </div>
 
     <div class="presets" id="galFilters" role="group" aria-label="Filter projects by trade">
@@ -699,7 +715,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       <figure class="shot" data-trade="shopfit"><img src="img/shopfitting.jpg" alt="A retail unit being fitted out with timber panelling" width="900" height="510" loading="lazy"><figcaption>Retail unit fit-out in progress</figcaption></figure>
       <figure class="shot" data-trade="electrical"><img src="img/electrician.jpg" alt="An electrician installing pendant lights in a white room" width="760" height="1010" loading="lazy"><figcaption>Pendant lighting installation</figcaption></figure>
       <figure class="shot" data-trade="hvac"><img src="img/hvac.jpg" alt="An engineer servicing a ceiling cassette air-conditioning unit" width="900" height="590" loading="lazy"><figcaption>Cassette unit servicing</figcaption></figure>
-      <figure class="shot" data-trade="construction"><img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy"><figcaption>Window and glazing fit</figcaption></figure>
+      <figure class="shot" data-trade="construction"><img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy"><figcaption>Window fitting</figcaption></figure>
     </div>
     <p class="gal-count" id="galCount" aria-live="polite">Showing all 8 photos</p>
   </div>
@@ -710,16 +726,16 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   <div class="wrap">
     <div class="grid">
       <div class="lead">
-        <img src="img/crest.png" alt="Addeo Solutions crest showing the five trades: house construction, plumbing, electrical, HVAC and shop fitters" width="900" height="600" loading="lazy">
+        <img src="img/crest.png" alt="Addeo crest showing the five trades: house construction, plumbing, electrical, HVAC and shop fitting" width="900" height="600" loading="lazy">
         <h2 style="margin-top:12px">Why clients trust us with the whole job</h2>
         <p>Twenty-six years across several trades gives us a simple advantage. We know what each trade needs from the others, and we plan for it before work starts.</p>
       </div>
       <ol class="reasons">
         <li><span class="mono">01</span><div><h3>High-quality craftsmanship</h3><p>We deliver durable, precise work using quality materials, so every project is built to last and not just to look good on day one.</p></div></li>
-        <li><span class="mono">02</span><div><h3>Experienced professionals</h3><p>Our skilled team brings real-world experience in construction, repairs and renovations, and handles projects efficiently and correctly the first time.</p></div></li>
-        <li><span class="mono">03</span><div><h3>Transparent pricing</h3><p>We provide clear, upfront pricing with no hidden costs, so you always know exactly what you are paying for.</p></div></li>
-        <li><span class="mono">04</span><div><h3>On-time project delivery</h3><p>We plan carefully and stick to timelines, minimising delays and keeping your project moving without unnecessary interruptions.</p></div></li>
-        <li><span class="mono">05</span><div><h3>Making life easier</h3><p>We manage the entire process from start to finish, reducing stress and complexity so you can focus on your daily life while we handle the work.</p></div></li>
+        <li><span class="mono">02</span><div><h3>Experienced professionals</h3><p>Our skilled team brings real-world experience in construction, repairs and renovations, and aims to get every job right first time.</p></div></li>
+        <li><span class="mono">03</span><div><h3>Transparent pricing</h3><p>We provide clear, upfront pricing and explain what you are paying for before work starts.</p></div></li>
+        <li><span class="mono">04</span><div><h3>On-time project delivery</h3><p>We plan carefully, agree a programme with you and keep you informed, so delays are kept to a minimum.</p></div></li>
+        <li><span class="mono">05</span><div><h3>One point of contact</h3><p>We manage the entire process from start to finish, reducing stress and complexity so you can focus on your daily life while we handle the work.</p></div></li>
         <li><span class="mono">06</span><div><h3>Social impact commitment</h3><p>We donate 2% of our profits to orphan homes, so every project also supports children in need.</p></div></li>
       </ol>
     </div>
@@ -732,8 +748,8 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     <div class="grid">
       <div class="pct" aria-hidden="true">2%</div>
       <div>
-        <h2>Building shouldn't stop at the front door</h2>
-        <p>At Addeo, we believe building and maintenance services shouldn't stop at the front door. For every job we complete, 2% of the profit is donated to orphan homes, supporting children who need stability, care and a place to feel safe.</p>
+        <h2>Building should not stop at the front door</h2>
+        <p>At Addeo, we believe building and maintenance services should not stop at the front door. We donate 2% of our profits to orphan homes, supporting children who need stability, care and a place to feel safe.</p>
       </div>
     </div>
   </div>
@@ -744,7 +760,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   <div class="wrap">
     <div class="rev-top">
       <div class="sec-head" style="margin:0;display:block">
-        <h2>Clients who used more than one of our trades</h2>
+        <h2>What our clients say</h2>
       </div>
       <div class="rev-tools" aria-label="Scroll reviews">
         <button type="button" id="revPrev" aria-label="Previous review">←</button>
@@ -778,11 +794,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         <h2>Frequently asked questions</h2>
         <details open>
           <summary>Do you do emergency call-outs?</summary>
-          <p>Yes. Our emergency line is open 7 days a week for plumbing, electrical, heating and cooling failures and for break-in or storm damage. Call +44 7470 939504 and we will get an engineer to you.</p>
+          <p>Yes. We run an emergency call-out service 7 days a week for plumbing, electrical, heating and cooling failures and for break-in or storm damage. Call +44 7470 939504 and we will arrange for an engineer to attend.</p>
         </details>
         <details>
           <summary>How do I get a quote for my project?</summary>
-          <p>We offer free consultations and estimates. Contact us with details about your project, and we'll schedule a site visit to provide an accurate quote.</p>
+          <p>We offer free consultations and estimates. Contact us with details about your project, and we will schedule a site visit and give you a clear quote.</p>
         </details>
         <details>
           <summary>How long will my renovation project take?</summary>
@@ -832,7 +848,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
             <option>Shop or commercial fit-out</option>
             <option>Repair or restoration</option>
             <option>HVAC installation or service</option>
-            <option>Planned maintenance plan</option>
+            <option>Maintenance plan</option>
             <option>Something else</option>
           </select>
         </label>
@@ -869,7 +885,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 <footer class="site">
   <div class="wrap">
     <div class="fgrid">
-      <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>Addeo provides professional construction, electrical, plumbing and air-conditioning services, delivering reliable, energy-efficient solutions for residential and commercial projects.</p></div>
+      <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>One team of builders, plumbers, electricians, HVAC engineers and shop fitters for homes and businesses in London.</p></div>
       <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out</a></li><li><a href="#maintenance">Planned maintenance</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#projects">Projects</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
