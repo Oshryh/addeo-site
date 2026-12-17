@@ -35,7 +35,8 @@ img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-stretch:80%;font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
 p{margin:0}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;box-shadow:0 0 0 2px var(--navy)} /* amber ring plus a navy inner ring, so it stays visible on both light and dark sections */
+#ready:focus{outline:none;box-shadow:none}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
 .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--ink);padding:8px 14px;z-index:100;font-weight:600}
@@ -55,6 +56,10 @@ p{margin:0}
 .topbar{background:var(--ink);color:#cbd4de;font-size:.86rem}
 .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:8px}
 .topbar a{text-decoration:none}
+.topbar a[href^="tel"]{white-space:nowrap}
+#formErr{color:#ff9a8f;font-weight:600}
+.chart-hint{display:none;margin:0 0 10px;color:var(--muted);font-size:.86rem}
+@media (max-width:720px){.chart-hint{display:block}}
 .topbar a:hover{color:var(--amber)}
 header.site{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
@@ -259,6 +264,7 @@ details p{padding:0 0 22px;color:var(--muted);max-width:56ch}
 /* Contact */
 .contact{background:var(--ink);color:var(--white)}
 .contact .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 72px;align-items:start}
+@media (max-width:860px){.contact .grid{grid-template-columns:minmax(0,1fr);gap:36px}}
 .contact h2{font-size:clamp(2.3rem,5.2vw,4.2rem);text-transform:uppercase;font-stretch:74%;margin-bottom:22px}
 .contact .lede{color:#c1ccd8;max-width:44ch}
 .details{margin:34px 0 0;display:grid;gap:20px}
@@ -418,7 +424,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn sos" href="tel:+447470939504" aria-label="Call our emergency line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="d">Emergency line</span><span class="m">Call now</span></a>
+    <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="d">Emergency line</span><span class="m">Call now</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
 </header>
@@ -510,7 +516,8 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 
     <div class="builder">
       <div class="presets" id="presets" role="group" aria-label="Project type"></div>
-      <div class="chart-scroll">
+      <p class="chart-hint">Swipe the chart sideways to see all 12 weeks.</p>
+      <div class="chart-scroll" tabindex="0" role="region" aria-label="Programme chart, scrolls sideways">
         <div class="chart" id="chart"></div>
       </div>
       <div class="summary">
@@ -873,8 +880,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 
 <script>
 (function(){
+  /* Smooth scrolling unless the visitor has asked for reduced motion */
+  var SMOOTH=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';
   /* Mobile menu */
   var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
   btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 
@@ -906,7 +916,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     PRESETS.forEach(function(p){
       var b=document.createElement('button');b.type='button';b.textContent=p.label;
       b.setAttribute('aria-pressed',p===cur);
-      b.addEventListener('click',function(){setPreset(p)});
+      b.addEventListener('click',function(){setPreset(p);var again=presetsEl.children[PRESETS.indexOf(p)];if(again)again.focus()});
       presetsEl.appendChild(b);
     });
     var html='<div class="axis"><span></span><div class="weeks" aria-hidden="true">';
@@ -937,13 +947,13 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     msg.value=line;
     msg.dispatchEvent(new Event('input',{bubbles:true}));
     sel.dispatchEvent(new Event('change',{bubbles:true}));
-    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    document.getElementById('contact').scrollIntoView({behavior:SMOOTH});
     setTimeout(function(){document.getElementById('f-name').focus({preventScroll:true})},500);
   });
 
   /* Reviews scroller */
   var sc=document.getElementById('scroller');
-  function step(d){var c=sc.querySelector('.quote');sc.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})}
+  function step(d){var c=sc.querySelector('.quote');sc.scrollBy({left:d*(c.offsetWidth+16),behavior:SMOOTH})}
   document.getElementById('revPrev').addEventListener('click',function(){step(-1)});
   document.getElementById('revNext').addEventListener('click',function(){step(1)});
   sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
@@ -1001,7 +1011,8 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     document.getElementById('mailLink').href='mailto:info@addeo.co.uk?subject='+encodeURIComponent('Project enquiry'+(ty?': '+ty:''))+'&body='+encodeURIComponent(text);
     ready.hidden=false;
     document.getElementById('copyNote').textContent='';
-    ready.scrollIntoView({behavior:'smooth',block:'nearest'});
+    ready.scrollIntoView({behavior:SMOOTH,block:'nearest'});
+    ready.tabIndex=-1;ready.focus({preventScroll:true});
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -1010,9 +1021,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         ms=document.getElementById('f-msg').value.trim();
     if(!n||!/^\S+@\S+\.\S+$/.test(em)){
       err.hidden=false;err.textContent='Add your name and a valid email address so we can reply.';
-      (!n?document.getElementById('f-name'):document.getElementById('f-email')).focus();return;
+      var bad=!n?document.getElementById('f-name'):document.getElementById('f-email');
+      bad.setAttribute('aria-invalid','true');bad.setAttribute('aria-describedby','formErr');bad.focus();return;
     }
     err.hidden=true;
+    ['f-name','f-email'].forEach(function(id){var el=document.getElementById(id);el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')});
     var text='Name: '+n+'\nEmail: '+em+(ph?'\nPhone: '+ph:'')+(ty?'\nProject type: '+ty:'')+'\n\n'+(ms||'(No details added)');
     if(!FORM_ENDPOINT){showPrepared(text,ty);return}
     if(document.getElementById('f-hp').value){return}
@@ -1026,7 +1039,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       document.getElementById('readyMsg').innerHTML='Thank you, '+n.replace(/[<>&]/g,'')+'. We have your enquiry and will reply by email during office hours. For anything urgent, phone <b>+44 7470 939504</b>.';
       document.getElementById('readyText').hidden=true;document.getElementById('readyActs').hidden=true;
       document.getElementById('copyNote').textContent='';
-      ready.hidden=false;form.reset();ready.scrollIntoView({behavior:'smooth',block:'nearest'});
+      ready.hidden=false;form.reset();ready.scrollIntoView({behavior:SMOOTH,block:'nearest'});ready.tabIndex=-1;ready.focus({preventScroll:true});
     }).catch(function(){
       showPrepared(text,ty,'Sorry, your enquiry did not send. Please copy it into an email to <b>info@addeo.co.uk</b>, or phone <b>+44 7470 939504</b>.');
     }).then(function(){clearTimeout(to);btn.disabled=false;btn.textContent='Send enquiry'});
