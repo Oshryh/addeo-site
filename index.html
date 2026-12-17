@@ -172,7 +172,7 @@ section{padding-block:clamp(56px,8vw,104px)}
 /* Services register */
 .services{background:var(--white)}
 .reg{border-top:2px solid var(--ink)}
-.sheet{display:grid;grid-template-columns:90px minmax(0,340px) minmax(0,1fr);gap:20px 40px;padding-block:32px;border-bottom:1px solid var(--line);align-items:start}
+.sheet{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px 40px;padding-block:32px;border-bottom:1px solid var(--line);align-items:start}
 .sheet .code{font:500 1.1rem var(--mono);color:var(--muted);padding-top:4px}
 .sheet figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
 .sheet figure img{width:100%;height:100%;object-fit:cover}
@@ -356,6 +356,23 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(to top,rgba(10,18,28,.88),rgba(10,18,28,0));color:var(--white);font:600 .92rem/1.25 var(--body)}
 .shot figcaption i{display:block;font:500 .68rem var(--mono);letter-spacing:.08em;color:var(--amber);margin-bottom:3px}
 .gal-count{margin-top:14px;color:var(--muted);font-size:.9rem}
+.shot{cursor:zoom-in}
+.shot:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+/* Full-screen photo viewer */
+html.lb-open{overflow:hidden}
+dialog#lb{border:0;padding:0;margin:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:var(--white)}
+dialog#lb[open]{display:grid;place-items:center}
+dialog#lb::backdrop{background:rgba(6,12,20,.95)}
+#lb figure{margin:0;display:grid;gap:14px;justify-items:center;max-width:92vw}
+#lb img{max-width:92vw;max-height:80vh;width:auto;height:auto;object-fit:contain;background:#0c1622}
+#lb figcaption{font:500 1rem var(--body);color:#d5dce5;text-align:center}
+.lb-x,.lb-nav{position:fixed;display:grid;place-items:center;width:48px;height:48px;padding:0;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);font:400 2rem/1 var(--body);cursor:pointer}
+.lb-x{top:16px;right:16px}
+.lb-nav{top:50%;transform:translateY(-50%)}
+.lb-prev{left:12px}
+.lb-next{right:12px}
+.lb-x:hover,.lb-nav:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+@media (max-width:600px){.lb-nav{top:auto;bottom:18px;transform:none}#lb img{max-height:72vh}}
 @media (max-width:900px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.gal-grid{grid-template-columns:1fr 1fr}}
 
@@ -433,11 +450,11 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     </div>
 
     <div class="panels" aria-label="The five trades Addeo covers">
-      <a class="panel" href="#s-construction"><img src="img/panel-construction.jpg" alt="A builder fixing timber roof joists" width="351" height="530"><span><i class="mono" style="font-style:normal">S-01</i><strong>House construction</strong></span></a>
-      <a class="panel" href="#s-plumbing"><img src="img/panel-plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="318" height="530"><span><i class="mono" style="font-style:normal">P-01</i><strong>Plumbing</strong></span></a>
-      <a class="panel" href="#s-electrical"><img src="img/panel-electrical.jpg" alt="An electrician testing a consumer unit" width="344" height="530"><span><i class="mono" style="font-style:normal">E-01</i><strong>Electrical</strong></span></a>
-      <a class="panel" href="#s-hvac"><img src="img/panel-hvac.jpg" alt="An engineer servicing an outdoor air-conditioning unit" width="298" height="530"><span><i class="mono" style="font-style:normal">M-01</i><strong>HVAC</strong></span></a>
-      <a class="panel" href="#s-shopfit"><img src="img/panel-shopfit.jpg" alt="A shop fitter installing timber shelving and rails" width="320" height="530"><span><i class="mono" style="font-style:normal">A-01</i><strong>Shop fitting</strong></span></a>
+      <a class="panel" href="#s-construction"><img src="img/panel-construction.jpg" alt="A builder fixing timber roof joists" width="351" height="530"><span><strong>House construction</strong></span></a>
+      <a class="panel" href="#s-plumbing"><img src="img/panel-plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="318" height="530"><span><strong>Plumbing</strong></span></a>
+      <a class="panel" href="#s-electrical"><img src="img/panel-electrical.jpg" alt="An electrician testing a consumer unit" width="344" height="530"><span><strong>Electrical</strong></span></a>
+      <a class="panel" href="#s-hvac"><img src="img/panel-hvac.jpg" alt="An engineer servicing an outdoor air-conditioning unit" width="298" height="530"><span><strong>HVAC</strong></span></a>
+      <a class="panel" href="#s-shopfit"><img src="img/panel-shopfit.jpg" alt="A shop fitter installing timber shelving and rails" width="320" height="530"><span><strong>Shop fitting</strong></span></a>
     </div>
 
     <div class="stats">
@@ -521,7 +538,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 
     <div class="reg">
       <article class="sheet" id="s-construction">
-        <span class="code">S-01</span>
         <figure><img src="img/building.jpg" alt="A house under construction with scaffolding and a crane" width="1024" height="682" loading="lazy"></figure>
         <div>
           <h3>House construction</h3>
@@ -538,7 +554,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
       </article>
 
       <article class="sheet" id="s-plumbing">
-        <span class="code">P-01</span>
         <figure><img src="img/plumbing.jpg" alt="A plumber fitting pipework beside an open tool bag" width="760" height="1062" loading="lazy" style="object-position:center 30%"></figure>
         <div>
           <h3>Plumbing and drainage</h3>
@@ -555,7 +570,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
       </article>
 
       <article class="sheet" id="s-electrical">
-        <span class="code">E-01</span>
         <figure><img src="img/electrician.jpg" alt="An electrician fitting pendant lights in a new room" width="760" height="1298" loading="lazy" style="object-position:center 20%"></figure>
         <div>
           <h3>Electrical</h3>
@@ -572,7 +586,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
       </article>
 
       <article class="sheet" id="s-hvac">
-        <span class="code">M-01</span>
         <figure><img src="img/hvac.jpg" alt="An engineer servicing a ceiling air-conditioning cassette" width="900" height="600" loading="lazy"></figure>
         <div>
           <h3>HVAC</h3>
@@ -589,7 +602,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
       </article>
 
       <article class="sheet" id="s-shopfit">
-        <span class="code">A-01</span>
         <figure><img src="img/shopfitting.jpg" alt="A commercial unit mid fit-out with ladders and new timber wall panelling" width="483" height="289" loading="lazy"></figure>
         <div>
           <h3>Shop fitting</h3>
@@ -673,14 +685,14 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     </div>
 
     <div class="gal-grid" id="galGrid">
-      <figure class="shot" data-trade="construction"><img src="img/building.jpg" alt="A house under construction with scaffolding and a crane" width="1024" height="682" loading="lazy"><figcaption><i>S-01</i>New house under construction</figcaption></figure>
-      <figure class="shot" data-trade="plumbing"><img src="img/plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="760" height="1010" loading="lazy"><figcaption><i>P-01</i>Waste and trap pipework</figcaption></figure>
-      <figure class="shot" data-trade="electrical"><img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="1000" height="740" loading="lazy"><figcaption><i>E-01</i>Kitchen socket installation</figcaption></figure>
-      <figure class="shot" data-trade="hvac"><img src="img/aircon.jpg" alt="An engineer on a stepladder cleaning a ceiling air-conditioning unit" width="800" height="592" loading="lazy"><figcaption><i>M-01</i>Ceiling air-conditioning clean</figcaption></figure>
-      <figure class="shot" data-trade="shopfit"><img src="img/shopfitting.jpg" alt="A retail unit being fitted out with timber panelling" width="900" height="510" loading="lazy"><figcaption><i>A-01</i>Retail unit fit-out in progress</figcaption></figure>
-      <figure class="shot" data-trade="electrical"><img src="img/electrician.jpg" alt="An electrician installing pendant lights in a white room" width="760" height="1010" loading="lazy"><figcaption><i>E-01</i>Pendant lighting installation</figcaption></figure>
-      <figure class="shot" data-trade="hvac"><img src="img/hvac.jpg" alt="An engineer servicing a ceiling cassette air-conditioning unit" width="900" height="590" loading="lazy"><figcaption><i>M-01</i>Cassette unit servicing</figcaption></figure>
-      <figure class="shot" data-trade="construction"><img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy"><figcaption><i>S-01</i>Window and glazing fit</figcaption></figure>
+      <figure class="shot" data-trade="construction"><img src="img/building.jpg" alt="A house under construction with scaffolding and a crane" width="1024" height="682" loading="lazy"><figcaption>New house under construction</figcaption></figure>
+      <figure class="shot" data-trade="plumbing"><img src="img/plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="760" height="1010" loading="lazy"><figcaption>Waste and trap pipework</figcaption></figure>
+      <figure class="shot" data-trade="electrical"><img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="1000" height="740" loading="lazy"><figcaption>Kitchen socket installation</figcaption></figure>
+      <figure class="shot" data-trade="hvac"><img src="img/aircon.jpg" alt="An engineer on a stepladder cleaning a ceiling air-conditioning unit" width="800" height="592" loading="lazy"><figcaption>Ceiling air-conditioning clean</figcaption></figure>
+      <figure class="shot" data-trade="shopfit"><img src="img/shopfitting.jpg" alt="A retail unit being fitted out with timber panelling" width="900" height="510" loading="lazy"><figcaption>Retail unit fit-out in progress</figcaption></figure>
+      <figure class="shot" data-trade="electrical"><img src="img/electrician.jpg" alt="An electrician installing pendant lights in a white room" width="760" height="1010" loading="lazy"><figcaption>Pendant lighting installation</figcaption></figure>
+      <figure class="shot" data-trade="hvac"><img src="img/hvac.jpg" alt="An engineer servicing a ceiling cassette air-conditioning unit" width="900" height="590" loading="lazy"><figcaption>Cassette unit servicing</figcaption></figure>
+      <figure class="shot" data-trade="construction"><img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy"><figcaption>Window and glazing fit</figcaption></figure>
     </div>
     <p class="gal-count" id="galCount" aria-live="polite">Showing all 8 photos</p>
   </div>
@@ -840,6 +852,13 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 
 </main>
 
+<dialog id="lb" aria-label="Photo viewer">
+  <button type="button" class="lb-x" id="lbClose" aria-label="Close photo">&times;</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+</dialog>
+
 <footer class="site">
   <div class="wrap">
     <div class="fgrid">
@@ -895,7 +914,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     html+='</div></div>';
     TRADES.forEach(function(t){
       var r=cur.bars[t.id],on=active[t.id];
-      html+='<div class="row"><button type="button" class="tog" data-t="'+t.id+'" aria-pressed="'+on+'"><span class="box"></span><span><small>'+t.code+'</small>'+t.name+'</span></button>'
+      html+='<div class="row"><button type="button" class="tog" data-t="'+t.id+'" aria-pressed="'+on+'"><span class="box"></span><span>'+t.name+'</span></button>'
         +'<div class="track"><div class="bar '+(on?'on':'off')+(on&&t.id==='A'?' amber':'')+'" style="grid-column:'+r[0]+' / '+(r[1]+1)+'"><b>'+(on?'Wk '+r[0]+'–'+r[1]:'')+'</b></div></div></div>';
     });
     chart.innerHTML=html;
@@ -939,10 +958,39 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     document.getElementById('galCount').textContent=(t==='all'?'Showing all ':'Showing ')+n+(n===1?' photo':' photos');
   });
 
+  /* Gallery: click a photo to view it full screen. Arrows, swipe and Esc work; it steps through the photos the filter is showing. */
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbFrom=null,cur=0,list=[];
+  function lbShow(i){
+    list=[].filter.call(shots,function(f){return !f.hidden});if(!list.length)return;
+    cur=(i+list.length)%list.length;
+    var f=list[cur],im=f.querySelector('img');
+    lbImg.src=im.currentSrc||im.src;lbImg.alt=im.alt;lbCap.textContent=f.querySelector('figcaption').textContent;
+  }
+  if(lb&&lb.showModal){
+    shots.forEach(function(f){
+      f.tabIndex=0;f.setAttribute('role','button');
+      f.setAttribute('aria-label','Open photo full screen: '+f.querySelector('figcaption').textContent);
+      f.addEventListener('click',function(){
+        lbFrom=f;list=[].filter.call(shots,function(x){return !x.hidden});
+        lbShow(list.indexOf(f));lb.showModal();document.documentElement.classList.add('lb-open');
+      });
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
+    });
+    document.getElementById('lbClose').addEventListener('click',function(){lb.close()});
+    document.getElementById('lbPrev').addEventListener('click',function(){lbShow(cur-1)});
+    document.getElementById('lbNext').addEventListener('click',function(){lbShow(cur+1)});
+    lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+    lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){lbShow(cur-1)}else if(e.key==='ArrowRight'){lbShow(cur+1)}});
+    lb.addEventListener('close',function(){document.documentElement.classList.remove('lb-open');if(lbFrom)lbFrom.focus()});
+    var tx=null;
+    lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+    lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(cur+(dx<0?1:-1))},{passive:true});
+  }
+
   /* Enquiry form. With FORM_ENDPOINT empty, it only prepares text to copy or email and sends nothing.
      Paste a Formspree endpoint (https://formspree.io/f/xxxxxxxx) below and the form sends the enquiry for real,
      falling back to the copy/email view if sending fails. */
-  var FORM_ENDPOINT='';
+  var FORM_ENDPOINT='https://formsubmit.co/ajax/HornOshry@gmail.com';
   var form=document.getElementById('enquiry'),err=document.getElementById('formErr'),ready=document.getElementById('ready');
   if(FORM_ENDPOINT)document.getElementById('submitBtn').textContent='Send enquiry';
   function showPrepared(text,ty,msg){
@@ -970,8 +1018,9 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     if(document.getElementById('f-hp').value){return}
     var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Sending...';
     fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:'')})})
-    .then(function(r){if(!r.ok)throw new Error('bad status');
+      body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:''),_template:'table',_captcha:'false'})})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw new Error('not sent');return j})})
+    .then(function(){
       document.getElementById('readyHead').textContent='Enquiry sent';
       document.getElementById('readyMsg').innerHTML='Thank you, '+n.replace(/[<>&]/g,'')+'. We have your enquiry and will reply by email during office hours. For anything urgent, phone <b>+44 7470 939504</b>.';
       document.getElementById('readyText').hidden=true;document.getElementById('readyActs').hidden=true;
