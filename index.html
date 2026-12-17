@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addeo</title>
+<title>Addeo | Construction, plumbing, electrical, HVAC and shop fitting</title>
 <meta name="claude:search" content="Marketing website for Addeo, a London construction and trades company covering house construction, plumbing, electrical, HVAC and shop fitting under one team. It has an interactive project programme builder, service pages laid out like a drawing register, client reviews, an FAQ and an enquiry form. Styled like a construction drawing set in navy and amber.">
 <meta name="description" content="Addeo is a London construction company with in-house builders, plumbers, electricians, HVAC engineers and shop fitters. One team, one programme, one point of contact.">
 <link rel="icon" href="img/logo.png">
@@ -128,7 +128,7 @@ nav.main a:hover{border-color:var(--amber)}
 }
 
 /* Sections */
-section{padding-block:clamp(56px,8vw,104px)}
+section{padding-block:clamp(44px,6vw,78px)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .sec-head h2{font-size:clamp(2.1rem,5vw,3.9rem);text-transform:uppercase;font-stretch:76%}
 .sec-head p{color:var(--muted);max-width:56ch}
@@ -290,7 +290,7 @@ textarea{min-height:140px;resize:vertical}
 /* Footer */
 footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.94rem}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.fgrid h4{margin:0 0 12px;color:var(--white);font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.fgrid h3{margin:0 0 12px;color:var(--white);font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fgrid a{text-decoration:none}
 .fgrid a:hover{color:var(--amber)}
@@ -351,6 +351,25 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 .mnt .sos-card p{color:#c3cdd9}
 .mnt-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:clamp(28px,4vw,44px)}
 .mnt-cta p{color:#d5dce5;max-width:56ch}
+.sos-sec .sos-card p{display:none}
+.sos-flow{margin-top:24px;max-width:80ch;color:var(--muted)}
+.sos-flow b{color:var(--ink);font-weight:600}
+@media (min-width:721px){.sos-sec .sos-card{padding:18px 20px}.sos-sec .sos-card svg{width:28px;height:28px;margin-bottom:10px}.sos-sec .sos-card h3{font-size:1.25rem;margin:0}}
+.sheet.collapsible:not(.all) .covers li:nth-child(n+4){display:none}
+.more{margin-top:14px;background:none;border:0;border-bottom:2px solid var(--amber);padding:6px 0;font:600 .95rem var(--body);cursor:pointer;color:var(--ink)}
+.small-jobs{margin-top:clamp(32px,5vw,56px);padding-top:28px;border-top:2px solid var(--ink)}
+.small-jobs h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:10px}
+.small-jobs p{color:var(--muted);max-width:60ch}
+.small-jobs .chips li{background:var(--paper)}
+.chart-cap{color:var(--muted);font-size:.92rem;margin:14px 0 0}
+.after-rev{margin:32px 0 0}
+.mbar{display:none}
+@media (max-width:720px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink);visibility:hidden;transform:translateY(110%);transition:transform .25s,visibility .25s}
+  .mbar.show{visibility:visible;transform:none}
+  .mbar .btn{flex:1;justify-content:center;text-align:center;padding:12px 10px;min-height:48px}
+  footer.site{padding-bottom:92px}
+}
 
 /* Projects gallery: one gallery, filtered by trade */
 .gallery .presets{margin-bottom:26px}
@@ -389,9 +408,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   .sos-card,.mnt .sos-card{padding:16px 14px}
   .sos-card svg{width:28px;height:28px;margin-bottom:8px}
   .sos-card h3{font-size:1.05rem;margin:0}
-  .sos-card p{display:none}                   /* titles are enough on a phone */
   .sos-grid{grid-template-columns:1fr 1fr}
-  #approach .steps .step p{display:none}
   .sheet figure,.repairs figure{display:none} /* same photos are in the hero panels and the gallery */
   .why .lead>img{display:none}
   .faq .call{display:none}
@@ -412,6 +429,9 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   .tog{padding:6px 0}
   .bar{height:24px}
   .chart-hint{display:none}
+  .presets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .presets button{flex:none;white-space:nowrap}
+  .faq figure{display:none}
 }
 </style>
 </head>
@@ -483,7 +503,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       <div><b>26<i>+</i></b><span>Years in business</span></div>
       <div><b>537</b><span>Projects completed</span></div>
       <div><b>2,800<i>+</i></b><span>Customers served</span></div>
-      <div><b>2<i>+</i></b><span>Branches</span></div>
+      <div><b>5</b><span>Trades, one team</span></div>
     </div>
   </div>
 </div>
@@ -492,7 +512,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 <section class="sos-sec" id="emergency">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Something has gone wrong? Call now. We are on call 7 days a week.</h2>
+      <h2>Something has gone wrong? Call now. Emergency call-out, 7 days a week.</h2>
       <div>
         <p>Burst pipes, power cuts, failed heating and break-ins are urgent, so we run an emergency call-out service 7 days a week. Call us and we will arrange for an engineer to attend. The same team can make it safe and repair it properly afterwards, so you are not chasing a different contractor for each part of the fix.</p>
         <div class="sos-call">
@@ -511,12 +531,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><h3>Shop or office out of action</h3><p>Faulty shutters, lighting or fittings that stop you trading. We get you open again.</p></div>
     </div>
 
-    <div class="sos-steps">
-      <div class="step"><span class="mono">1 · Call</span><h3>Any day of the week</h3><p>Phone the emergency line. Tell us what has happened and where you are.</p></div>
-      <div class="step"><span class="mono">2 · Make safe</span><h3>We talk you through it</h3><p>We tell you what to switch off or isolate while an engineer is on the way.</p></div>
-      <div class="step"><span class="mono">3 · Attend</span><h3>Engineer on site</h3><p>We stop the problem, secure the property and explain what has to be repaired.</p></div>
-      <div class="step"><span class="mono">4 · Repair</span><h3>One team, start to finish</h3><p>If the damage needs building, plumbing, electrical or fit-out work, we do it all and you deal with one company.</p></div>
-    </div>
+    <p class="sos-flow"><b>How it works:</b> you call and tell us what has happened, we talk you through making it safe, an engineer attends, and the same team carries out the repair.</p>
 
     <p class="sos-note"><b>Smell gas?</b> Leave the property, do not touch switches, and call the National Gas Emergency Service on 0800 111 999. <b>Fire, or anyone in danger?</b> Call 999 first.</p>
   </div>
@@ -536,6 +551,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       <div class="chart-scroll" tabindex="0" role="region" aria-label="Programme chart, scrolls sideways">
         <div class="chart" id="chart"></div>
       </div>
+      <p class="chart-cap">Overlapping work is how one team can finish sooner than five separate contractors.</p>
       <div class="summary">
         <p id="sumText"></p>
         <button class="btn dark" id="useScope" type="button">Request a quote for this scope</button>
@@ -555,7 +571,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 <section class="services" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Five disciplines, one site team</h2>
+      <h2>Five trades, one site team</h2>
       <p>Each trade is a full service on its own. Together they cover a project from groundworks to the last fixture, residential or commercial.</p>
     </div>
 
@@ -571,13 +587,12 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
             <li>Carpentry and joinery</li>
             <li>Civil works and groundworks</li>
             <li>Renovation and restoration</li>
-            <li>Gardening and landscaping</li>
           </ul>
         </div>
       </article>
 
       <article class="sheet" id="s-plumbing">
-        <figure><img src="img/plumbing.jpg" alt="A plumber fitting pipework beside an open tool bag" width="760" height="1062" loading="lazy" style="object-position:center 30%"></figure>
+        <figure><img src="img/plumbing.jpg" alt="A plumber fitting a sink trap beside an open tool bag" width="760" height="1062" loading="lazy" style="object-position:center 30%"></figure>
         <div>
           <h3>Plumbing and drainage</h3>
           <p>From a leaking pipe to complete bathroom and kitchen installations, with drainage that keeps water where it belongs.</p>
@@ -586,14 +601,13 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
             <li>Bathroom and kitchen plumbing</li>
             <li>Leak finding and repair</li>
             <li>Drainage</li>
-            <li>Garden irrigation</li>
             <li>Plumbing for extensions and fit-outs</li>
           </ul>
         </div>
       </article>
 
       <article class="sheet" id="s-electrical">
-        <figure><img src="img/electrician.jpg" alt="An electrician fitting pendant lights in a new room" width="760" height="1298" loading="lazy" style="object-position:center 20%"></figure>
+        <figure><img src="img/electrician.jpg" alt="An electrician installing pendant lights in a white room" width="760" height="1298" loading="lazy" style="object-position:center 20%"></figure>
         <div>
           <h3>Electrical</h3>
           <p>Tidy, safe electrical work for homes and commercial spaces, from a single fixture to the wiring for a whole new building.</p>
@@ -609,15 +623,15 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       </article>
 
       <article class="sheet" id="s-hvac">
-        <figure><img src="img/hvac.jpg" alt="An engineer servicing a ceiling air-conditioning cassette" width="900" height="600" loading="lazy"></figure>
+        <figure><img src="img/hvac.jpg" alt="An engineer servicing a ceiling cassette air-conditioning unit" width="900" height="600" loading="lazy"></figure>
         <div>
           <h3>HVAC</h3>
-          <p>Heating, cooling and ventilation designed for comfort and low running costs. Clients get clear maintenance guidance when the system is handed over.</p>
+          <p>Heating, cooling and ventilation designed for comfort. Clients get clear maintenance guidance when the system is handed over.</p>
           <ul class="covers">
             <li>Air-conditioning supply and installation</li>
             <li>Full heating and cooling systems</li>
             <li>Servicing and maintenance</li>
-            <li>Energy-efficient solutions</li>
+            <li>Advice on the right system for the space</li>
             <li>Homes, offices and shops</li>
             <li>Maintenance guidance at handover</li>
           </ul>
@@ -625,7 +639,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       </article>
 
       <article class="sheet" id="s-shopfit">
-        <figure><img src="img/shopfitting.jpg" alt="A commercial unit mid fit-out with ladders and new timber wall panelling" width="483" height="289" loading="lazy"></figure>
+        <figure><img src="img/shopfitting.jpg" alt="A retail unit mid fit-out with ladders and new timber wall panelling" width="483" height="289" loading="lazy"></figure>
         <div>
           <h3>Shop fitting</h3>
           <p>Retail and commercial interiors planned around your opening date. Joinery, partitions and finishes run in step with the electrics, lighting and air conditioning.</p>
@@ -640,28 +654,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         </div>
       </article>
     </div>
-  </div>
-</section>
 
-<!-- SMALL REPAIRS -->
-<section class="repairs">
-  <div class="wrap">
-    <div class="grid">
-      <figure>
-        <img src="img/aircon.jpg" alt="An engineer on a stepladder cleaning a ceiling air-conditioning unit" width="800" height="592" loading="lazy">
-        <div class="rating"><img src="img/avatars.png" alt="" width="96" height="35"><div><b>4.8 rated</b><small>By our clients</small></div></div>
-      </figure>
-      <div>
-        <h2>Small repairs and elaborate restorations</h2>
-        <p>Whether it is a minor repair or a complete property restoration, the same skilled team delivers careful craftsmanship, attention to detail and results that last.</p>
-        <ul class="chips">
-          <li>Fixture replacement</li>
-          <li>Electrical work</li>
-          <li>Handyman service</li>
-          <li>Appliance repair</li>
-          <li>Window repair</li>
-        </ul>
-      </div>
+    <div class="small-jobs">
+      <h3>Small jobs and restorations too</h3>
+      <p>Whether it is a minor repair or a complete property restoration, the same team delivers careful work and results that last.</p>
+      <ul class="chips"><li>Fixture replacement</li><li>Door and window repair</li><li>Plaster and paintwork</li><li>Tap and valve repair</li><li>Socket and lighting repair</li><li>Handyman jobs</li></ul>
     </div>
   </div>
 </section>
@@ -671,12 +668,12 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   <div class="wrap">
     <div class="sec-head">
       <h2>Fix it before it fails</h2>
-      <p>Most emergencies start as small faults that nobody had time to check. A regular visit from one team that covers every trade keeps homes, shops and offices running, and means fewer emergency call-outs. Tell us about the property and we will propose a visit schedule that suits it.</p>
+      <p>Many emergencies start as small faults that were never checked. A regular visit from one team that covers every trade helps keep homes, shops and offices running, and can mean fewer emergency call-outs. Tell us about the property and we will propose a visit schedule that suits it.</p>
     </div>
 
     <div class="sos-grid">
       <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg><h3>Air-conditioning and HVAC servicing</h3><p>Scheduled cleans, filter changes and performance checks, so units run efficiently and fail less often.</p></div>
-      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Electrical safety checks</h3><p>Routine inspection of circuits, sockets and consumer units, with faults put right on the same visit where we can.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Routine electrical checks</h3><p>Routine visual checks of circuits, sockets and consumer units, with minor faults put right on the same visit where we can.</p></div>
       <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Plumbing and drainage upkeep</h3><p>Leak checks, tap and valve repairs and drain clearing, before small problems become floods.</p></div>
       <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h3>Building and fabric repairs</h3><p>Doors, windows, sealing, plaster and paintwork, kept in good order.</p></div>
       <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><h3>Shop and office fixtures</h3><p>Shelving, rails, counters and lighting checked and repaired, so the space is always ready to trade.</p></div>
@@ -709,10 +706,10 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
 
     <div class="gal-grid" id="galGrid">
       <figure class="shot" data-trade="construction"><img src="img/building.jpg" alt="A house under construction with scaffolding and a crane" width="1024" height="682" loading="lazy"><figcaption>New house under construction</figcaption></figure>
-      <figure class="shot" data-trade="plumbing"><img src="img/plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="760" height="1010" loading="lazy"><figcaption>Waste and trap pipework</figcaption></figure>
+      <figure class="shot" data-trade="plumbing"><img src="img/plumbing.jpg" alt="A plumber fitting a sink trap beside an open tool bag" width="760" height="1010" loading="lazy"><figcaption>Sink trap and waste pipework</figcaption></figure>
       <figure class="shot" data-trade="electrical"><img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="1000" height="740" loading="lazy"><figcaption>Kitchen socket installation</figcaption></figure>
       <figure class="shot" data-trade="hvac"><img src="img/aircon.jpg" alt="An engineer on a stepladder cleaning a ceiling air-conditioning unit" width="800" height="592" loading="lazy"><figcaption>Ceiling air-conditioning clean</figcaption></figure>
-      <figure class="shot" data-trade="shopfit"><img src="img/shopfitting.jpg" alt="A retail unit being fitted out with timber panelling" width="900" height="510" loading="lazy"><figcaption>Retail unit fit-out in progress</figcaption></figure>
+      <figure class="shot" data-trade="shopfit"><img src="img/shopfitting.jpg" alt="A retail unit mid fit-out with ladders and new timber wall panelling" width="900" height="510" loading="lazy"><figcaption>Retail unit fit-out in progress</figcaption></figure>
       <figure class="shot" data-trade="electrical"><img src="img/electrician.jpg" alt="An electrician installing pendant lights in a white room" width="760" height="1010" loading="lazy"><figcaption>Pendant lighting installation</figcaption></figure>
       <figure class="shot" data-trade="hvac"><img src="img/hvac.jpg" alt="An engineer servicing a ceiling cassette air-conditioning unit" width="900" height="590" loading="lazy"><figcaption>Cassette unit servicing</figcaption></figure>
       <figure class="shot" data-trade="construction"><img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy"><figcaption>Window fitting</figcaption></figure>
@@ -742,19 +739,6 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   </div>
 </section>
 
-<!-- GIVE BACK -->
-<div class="give">
-  <div class="wrap">
-    <div class="grid">
-      <div class="pct" aria-hidden="true">2%</div>
-      <div>
-        <h2>Building should not stop at the front door</h2>
-        <p>At Addeo, we believe building and maintenance services should not stop at the front door. We donate 2% of our profits to orphan homes, supporting children who need stability, care and a place to feel safe.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- REVIEWS -->
 <section class="reviews" id="reviews">
   <div class="wrap">
@@ -762,23 +746,24 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       <div class="sec-head" style="margin:0;display:block">
         <h2>What our clients say</h2>
       </div>
-      <div class="rev-tools" aria-label="Scroll reviews">
+      <div class="rev-tools" role="group" aria-label="Scroll reviews">
         <button type="button" id="revPrev" aria-label="Previous review">←</button>
         <button type="button" id="revNext" aria-label="Next review">→</button>
       </div>
     </div>
-    <div class="scroller" id="scroller" tabindex="0" aria-label="Client reviews">
-      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>Addeo handled the full construction of our extension, and the quality is outstanding. The structure feels extremely solid, the finish is clean, and the team kept everything organised throughout the project.</blockquote><footer><b>Genti</b><span>Property owner</span><span class="mono tag">Extension</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>Addeo installed a full HVAC system in our home and handled everything professionally. The cooling and heating work flawlessly, and they took the time to explain maintenance clearly. Clean work, fair pricing, and no surprises.</blockquote><footer><b>Dhurata</b><span>Doctor</span><span class="mono tag">HVAC</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>Addeo renovated our kitchen and the result exceeded expectations. The team was punctual, professional, and kept everything clean throughout the project.</blockquote><footer><b>Nahomi</b><span>Teacher</span><span class="mono tag">Kitchen renovation</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>We hired Addeo for structural repairs after water damage. They explained everything clearly and delivered solid, long-lasting results.</blockquote><footer><b>Charles</b><span>Sole trader</span><span class="mono tag">Structural repair</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>From design suggestions to final finishing touches, Addeo handled our home renovation with real care. Highly recommended.</blockquote><footer><b>Roger</b><span>Investor</span><span class="mono tag">Home renovation</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>No surprises, no delays. Just professional work and clear communication throughout the entire process.</blockquote><footer><b>Simon</b><span>IT professional</span></footer></figure>
+    <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="Client reviews">
+      <figure class="quote" style="margin:0"><span class="stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>Addeo handled the full construction of our extension, and the quality is outstanding. The structure feels extremely solid, the finish is clean, and the team kept everything organised throughout the project.</blockquote><footer><b>Genti</b><span>Property owner</span><span class="mono tag">Extension</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>Addeo installed a full HVAC system in our home and handled everything professionally. The cooling and heating work flawlessly, and they took the time to explain maintenance clearly. Clean work, fair pricing, and no surprises.</blockquote><footer><b>Dhurata</b><span>Doctor</span><span class="mono tag">HVAC</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>Addeo renovated our kitchen and the result exceeded expectations. The team was punctual, professional, and kept everything clean throughout the project.</blockquote><footer><b>Nahomi</b><span>Teacher</span><span class="mono tag">Kitchen renovation</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>We hired Addeo for structural repairs after water damage. They explained everything clearly and delivered solid, long-lasting results.</blockquote><footer><b>Charles</b><span>Sole trader</span><span class="mono tag">Structural repair</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>From design suggestions to final finishing touches, Addeo handled our home renovation with real care. Highly recommended.</blockquote><footer><b>Roger</b><span>Investor</span><span class="mono tag">Home renovation</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" role="img" aria-label="5 stars">★★★★★</span><blockquote>No surprises, no delays. Just professional work and clear communication throughout the entire process.</blockquote><footer><b>Simon</b><span>IT professional</span></footer></figure>
     </div>
     <div class="rev-photo">
       <img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy">
       <p>Highly recommended handyman and building service, from a single repair to a full renovation.</p>
     </div>
+    <p class="after-rev"><a class="btn" href="#contact">Get a quote</a></p>
   </div>
 </section>
 
@@ -788,7 +773,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     <div class="grid">
       <figure>
         <img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="800" height="592" loading="lazy">
-        <div class="call"><small>Emergency line, 7 days a week</small><a href="tel:+447470939504">+44 7470 939504</a></div>
+        <div class="call"><small>Emergency call-out, 7 days a week</small><a href="tel:+447470939504">+44 7470 939504</a></div>
       </figure>
       <div>
         <h2>Frequently asked questions</h2>
@@ -798,7 +783,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         </details>
         <details>
           <summary>How do I get a quote for my project?</summary>
-          <p>We offer free consultations and estimates. Contact us with details about your project, and we will schedule a site visit and give you a clear quote.</p>
+          <p>We offer free consultations and quotes. Contact us with details about your project, and we will schedule a site visit and give you a clear quote.</p>
         </details>
         <details>
           <summary>How long will my renovation project take?</summary>
@@ -806,7 +791,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         </details>
         <details>
           <summary>Do you provide warranties on your work?</summary>
-          <p>Yes, we stand behind the quality of our workmanship and offer warranties on completed projects. Warranty details may vary depending on the type of work performed.</p>
+          <p>Yes, we stand behind the quality of our workmanship and offer warranties on completed projects. Warranty details may vary depending on the type of work performed, so ask us for the terms that apply to your job.</p>
         </details>
         <details>
           <summary>Can I stay in my home during the renovation?</summary>
@@ -836,7 +821,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       <form id="enquiry" novalidate>
         <div class="two">
           <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
-          <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+          <label for="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
         </div>
         <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
         <label for="f-type">Project type
@@ -855,7 +840,9 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         <label for="f-msg">Project details<textarea id="f-msg" name="message" placeholder="What are you planning, where is it, and when would you like to start?"></textarea></label>
         <p class="fine" id="formErr" role="alert" hidden></p>
         <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <button class="btn" type="submit" id="submitBtn">Prepare my enquiry</button>
+        <button class="btn" type="submit" id="submitBtn">Send enquiry</button>
+        <p class="fine">No obligation. We arrange a free site visit before quoting.</p>
+        <p class="fine">Your details are emailed to Addeo and used only to reply to your enquiry.</p>
         <p class="fine">We reply to enquiries during office hours. <b>Emergency? Do not use this form. Call +44 7470 939504 instead.</b></p>
 
         <div class="ready" id="ready" hidden>
@@ -882,13 +869,15 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
 </dialog>
 
+<div class="mbar" id="mbar"><a class="btn sos" href="tel:+447470939504">Call now</a><a class="btn" href="#contact">Get a quote</a></div>
+
 <footer class="site">
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>One team of builders, plumbers, electricians, HVAC engineers and shop fitters for homes and businesses in London.</p></div>
-      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out</a></li><li><a href="#maintenance">Planned maintenance</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#projects">Projects</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out</a></li><li><a href="#maintenance">Maintenance</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Addeo</span><span>2% of profits donated to orphan homes</span></div>
   </div>
@@ -900,7 +889,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   var SMOOTH=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';
   /* Mobile menu */
   var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
+  document.querySelectorAll('.sheet').forEach(function(s){var ul=s.querySelector('.covers');if(!ul||ul.children.length<5)return;var extra=ul.children.length-3,b=document.createElement('button');s.classList.add('collapsible');b.type='button';b.className='more';b.setAttribute('aria-expanded','false');b.textContent='Show '+extra+' more';b.addEventListener('click',function(){var o=s.classList.toggle('all');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Show fewer':'Show '+extra+' more'});ul.after(b)});
+  document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)&&!btn.contains(e.target)){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  var mbar=document.getElementById('mbar'),heroEl=document.getElementById('top'),conEl=document.getElementById('contact'),tk=false;
+  function mb(){tk=false;mbar.classList.toggle('show',heroEl.getBoundingClientRect().bottom<0&&conEl.getBoundingClientRect().top>innerHeight*.6)}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(mb)}},{passive:true});mb();  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
   btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 
@@ -950,7 +943,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     var ids=TRADES.filter(function(t){return active[t.id]});
     var end=0;ids.forEach(function(t){end=Math.max(end,cur.bars[t.id][1])});
     if(!ids.length){sum.innerHTML='Choose at least one trade.<small>Switch trades on or off to see how the programme changes.</small>'}
-    else{sum.innerHTML=ids.length+(ids.length===1?' trade':' trades')+' · 1 point of contact · about '+end+' weeks'+'<small>Illustrative programme. We confirm real timings after a site visit.</small>'}
+    else{sum.innerHTML=ids.length+(ids.length===1?' trade':' trades')+' · 1 point of contact · about '+end+' weeks'+'<small>Illustrative only. Real timings depend on scope, design and approvals, and are confirmed after a site visit.</small>'}
   }
   setPreset(PRESETS[0]);
 
