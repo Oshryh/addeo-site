@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Marketing website for Addeo, a London construction and trades company covering house construction, plumbing, electrical, HVAC and shop fitting under one team. It has an interactive project programme builder, service pages laid out like a drawing register, client reviews, an FAQ and an enquiry form. Styled like a construction drawing set in navy and amber.">
 <meta name="description" content="Addeo is a London construction company with in-house builders, plumbers, electricians, HVAC engineers and shop fitters. One team, one programme, one point of contact.">
 <link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://formsubmit.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -281,6 +282,11 @@ input,textarea,select{font:400 1rem var(--body);padding:13px 14px;border:1.5px s
 input:focus,textarea:focus,select:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--ink)}
 textarea{min-height:140px;resize:vertical}
 .fine{font-size:.85rem;color:var(--muted)}
+.send-status{margin:0;min-height:1.4em;font-size:.95rem;color:#d5dce5}
+form.sending label,form.sending .two{opacity:.55;pointer-events:none}
+.btn[disabled]{cursor:progress}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .ready{border:2px solid var(--ink);padding:20px;display:grid;gap:14px}
 .ready[hidden]{display:none}
 .ready h3{font-size:1.5rem;text-transform:uppercase;font-stretch:85%}
@@ -841,6 +847,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
         <p class="fine" id="formErr" role="alert" hidden></p>
         <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn" type="submit" id="submitBtn">Send enquiry</button>
+        <p class="send-status" id="sendStatus" role="status" aria-live="polite"></p>
         <p class="fine">No obligation. We arrange a free site visit before quoting.</p>
         <p class="fine">Your details are emailed to Addeo and used only to reply to your enquiry.</p>
         <p class="fine">We reply to enquiries during office hours. <b>Emergency? Do not use this form. Call +44 7470 939504 instead.</b></p>
@@ -1038,8 +1045,13 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     var text='Name: '+n+'\nEmail: '+em+(ph?'\nPhone: '+ph:'')+(ty?'\nProject type: '+ty:'')+'\n\n'+(ms||'(No details added)');
     if(!FORM_ENDPOINT){showPrepared(text,ty);return}
     if(document.getElementById('f-hp').value){return}
-    var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Sending...';
-    var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},15000):0;
+    var btn=document.getElementById('submitBtn'),st=document.getElementById('sendStatus');
+    btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>Sending';
+    form.classList.add('sending');form.setAttribute('aria-busy','true');ready.hidden=true;
+    st.textContent='Sending your enquiry...';
+    var t1=setTimeout(function(){st.textContent='Still sending. This can take up to 20 seconds, so please keep this page open.'},5000),
+        t2=setTimeout(function(){st.textContent='Nearly there. Please keep this page open.'},14000);
+    var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},25000):0;
     fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:''),_template:'table',_captcha:'false'})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw new Error('not sent');return j})})
@@ -1050,8 +1062,8 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       document.getElementById('copyNote').textContent='';
       ready.hidden=false;form.reset();ready.scrollIntoView({behavior:SMOOTH,block:'nearest'});ready.tabIndex=-1;ready.focus({preventScroll:true});
     }).catch(function(){
-      showPrepared(text,ty,'Sorry, your enquiry did not send. Please copy it into an email to <b>info@addeo.co.uk</b>, or phone <b>+44 7470 939504</b>.');
-    }).then(function(){clearTimeout(to);btn.disabled=false;btn.textContent='Send enquiry'});
+      showPrepared(text,ty,'Sorry, we could not confirm that your enquiry was sent. Please copy it into an email to <b>info@addeo.co.uk</b>, or phone <b>+44 7470 939504</b>.');
+    }).then(function(){clearTimeout(to);clearTimeout(t1);clearTimeout(t2);st.textContent='';form.classList.remove('sending');form.removeAttribute('aria-busy');btn.disabled=false;btn.textContent='Send enquiry'});
   });
   document.getElementById('copyBtn').addEventListener('click',function(){
     var note=document.getElementById('copyNote'),t=document.getElementById('readyText').textContent;
