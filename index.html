@@ -1049,9 +1049,9 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>Sending';
     form.classList.add('sending');form.setAttribute('aria-busy','true');ready.hidden=true;
     st.textContent='Sending your enquiry...';
-    var t1=setTimeout(function(){st.textContent='Still sending. This can take up to 20 seconds, so please keep this page open.'},5000),
+    var t1=setTimeout(function(){st.textContent='Still sending. This can take up to 30 seconds, so please keep this page open.'},5000),
         t2=setTimeout(function(){st.textContent='Nearly there. Please keep this page open.'},14000);
-    var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},25000):0;
+    var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},45000):0;
     fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:''),_template:'table',_captcha:'false'})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw new Error('not sent');return j})})
