@@ -357,7 +357,26 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 .shot figcaption i{display:block;font:500 .68rem var(--mono);letter-spacing:.08em;color:var(--amber);margin-bottom:3px}
 .gal-count{margin-top:14px;color:var(--muted);font-size:.9rem}
 @media (max-width:900px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.gal-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.gal-grid{grid-template-columns:1fr 1fr}}
+
+/* Phones: hide what repeats something already on the page, to keep the scroll short. Desktop is unchanged. */
+.m-only{display:none}
+@media (max-width:1180px){.m-only{display:list-item}}
+@media (max-width:720px){
+  .topbar{display:none}                       /* phone and address are in the header button, contact section and footer */
+  .trades{display:none}                        /* repeats the headline and the five photo panels */
+  .sos-call,.sos-steps{display:none}          /* the header button and hero strip already call; the FAQ explains the process */
+  .sos-card,.mnt .sos-card{padding:16px 14px}
+  .sos-card svg{width:28px;height:28px;margin-bottom:8px}
+  .sos-card h3{font-size:1.05rem;margin:0}
+  .sos-card p{display:none}                   /* titles are enough on a phone */
+  .sos-grid{grid-template-columns:1fr 1fr}
+  #approach .steps .step p{display:none}
+  .sheet figure,.repairs figure{display:none} /* same photos are in the hero panels and the gallery */
+  .why .lead>img{display:none}
+  .faq .call{display:none}
+  .fgrid>div:nth-child(2),.fgrid>div:nth-child(3){display:none}
+}
 </style>
 </head>
 <body>
@@ -379,6 +398,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
         <li><a href="#services">Services</a></li>
         <li><a class="sos-link" href="#emergency">Emergency</a></li>
         <li><a href="#maintenance">Maintenance</a></li>
+        <li class="m-only"><a href="#projects">Projects</a></li>
         <li><a href="#why">Why Addeo</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
