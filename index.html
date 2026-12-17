@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Marketing website for Addeo, a London construction and trades company covering house construction, plumbing, electrical, HVAC and shop fitting under one team. It has an interactive project programme builder, service pages laid out like a drawing register, client reviews, an FAQ and an enquiry form. Styled like a construction drawing set in navy and amber.">
 <meta name="description" content="Addeo is a London construction company with in-house builders, plumbers, electricians, HVAC engineers and shop fitters. One team, one programme, one point of contact.">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://formsubmit.co">
+<link rel="preconnect" href="https://formspree.io">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1016,7 +1016,7 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   /* Enquiry form. With FORM_ENDPOINT empty, it only prepares text to copy or email and sends nothing.
      Paste a Formspree endpoint (https://formspree.io/f/xxxxxxxx) below and the form sends the enquiry for real,
      falling back to the copy/email view if sending fails. */
-  var FORM_ENDPOINT='https://formsubmit.co/ajax/HornOshry@gmail.com';
+  var FORM_ENDPOINT='https://formspree.io/f/xjyrevwo';
   var form=document.getElementById('enquiry'),err=document.getElementById('formErr'),ready=document.getElementById('ready');
   if(FORM_ENDPOINT)document.getElementById('submitBtn').textContent='Send enquiry';
   function showPrepared(text,ty,msg){
@@ -1049,11 +1049,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
     btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>Sending';
     form.classList.add('sending');form.setAttribute('aria-busy','true');ready.hidden=true;
     st.textContent='Sending your enquiry...';
-    var t1=setTimeout(function(){st.textContent='Still sending. This can take up to 30 seconds, so please keep this page open.'},5000),
+    var t1=setTimeout(function(){st.textContent='Still sending. This can take a few seconds, so please keep this page open.'},4000),
         t2=setTimeout(function(){st.textContent='Nearly there. Please keep this page open.'},14000);
     var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},45000):0;
     fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:''),_template:'table',_captcha:'false'})})
+      body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:'')})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw new Error('not sent');return j})})
     .then(function(){
       document.getElementById('readyHead').textContent='Enquiry sent';
