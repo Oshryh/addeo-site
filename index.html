@@ -959,11 +959,11 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
   });
 
   /* Gallery: click a photo to view it full screen. Arrows, swipe and Esc work; it steps through the photos the filter is showing. */
-  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbFrom=null,cur=0,list=[];
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbFrom=null,lbIdx=0,list=[];
   function lbShow(i){
     list=[].filter.call(shots,function(f){return !f.hidden});if(!list.length)return;
-    cur=(i+list.length)%list.length;
-    var f=list[cur],im=f.querySelector('img');
+    lbIdx=(i+list.length)%list.length;
+    var f=list[lbIdx],im=f.querySelector('img');
     lbImg.src=im.currentSrc||im.src;lbImg.alt=im.alt;lbCap.textContent=f.querySelector('figcaption').textContent;
   }
   if(lb&&lb.showModal){
@@ -977,14 +977,14 @@ dialog#lb::backdrop{background:rgba(6,12,20,.95)}
       f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
     });
     document.getElementById('lbClose').addEventListener('click',function(){lb.close()});
-    document.getElementById('lbPrev').addEventListener('click',function(){lbShow(cur-1)});
-    document.getElementById('lbNext').addEventListener('click',function(){lbShow(cur+1)});
+    document.getElementById('lbPrev').addEventListener('click',function(){lbShow(lbIdx-1)});
+    document.getElementById('lbNext').addEventListener('click',function(){lbShow(lbIdx+1)});
     lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-    lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){lbShow(cur-1)}else if(e.key==='ArrowRight'){lbShow(cur+1)}});
+    lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){lbShow(lbIdx-1)}else if(e.key==='ArrowRight'){lbShow(lbIdx+1)}});
     lb.addEventListener('close',function(){document.documentElement.classList.remove('lb-open');if(lbFrom)lbFrom.focus()});
     var tx=null;
     lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
-    lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(cur+(dx<0?1:-1))},{passive:true});
+    lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(lbIdx+(dx<0?1:-1))},{passive:true});
   }
 
   /* Enquiry form. With FORM_ENDPOINT empty, it only prepares text to copy or email and sends nothing.
