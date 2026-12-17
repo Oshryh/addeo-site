@@ -764,14 +764,15 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
         </label>
         <label for="f-msg">Project details<textarea id="f-msg" name="message" placeholder="What are you planning, where is it, and when would you like to start?"></textarea></label>
         <p class="fine" id="formErr" role="alert" hidden></p>
-        <button class="btn" type="submit">Prepare my enquiry</button>
+        <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn" type="submit" id="submitBtn">Prepare my enquiry</button>
         <p class="fine">We reply to enquiries during office hours. <b>Emergency? Do not use this form. Call +44 7470 939504, any time.</b></p>
 
         <div class="ready" id="ready" hidden>
-          <h3>Your enquiry is ready</h3>
-          <p>Copy it into an email to <b>info@addeo.co.uk</b>, or open it in your email app. You can also phone <b>+44 7470 939504</b>.</p>
+          <h3 id="readyHead">Your enquiry is ready</h3>
+          <p id="readyMsg">Copy it into an email to <b>info@addeo.co.uk</b>, or open it in your email app. You can also phone <b>+44 7470 939504</b>.</p>
           <pre id="readyText"></pre>
-          <div class="acts">
+          <div class="acts" id="readyActs">
             <button class="btn dark" type="button" id="copyBtn">Copy enquiry</button>
             <a class="btn line" id="mailLink" href="mailto:info@addeo.co.uk">Open in email app</a>
           </div>
@@ -873,8 +874,22 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   document.getElementById('revNext').addEventListener('click',function(){step(1)});
   sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
-  /* Enquiry form: prepares text to copy or email. Nothing is sent from this page. */
+  /* Enquiry form. With FORM_ENDPOINT empty, it only prepares text to copy or email and sends nothing.
+     Paste a Formspree endpoint (https://formspree.io/f/xxxxxxxx) below and the form sends the enquiry for real,
+     falling back to the copy/email view if sending fails. */
+  var FORM_ENDPOINT='';
   var form=document.getElementById('enquiry'),err=document.getElementById('formErr'),ready=document.getElementById('ready');
+  if(FORM_ENDPOINT)document.getElementById('submitBtn').textContent='Send enquiry';
+  function showPrepared(text,ty,msg){
+    document.getElementById('readyHead').textContent='Your enquiry is ready';
+    document.getElementById('readyMsg').innerHTML=msg||'Copy it into an email to <b>info@addeo.co.uk</b>, or open it in your email app. You can also phone <b>+44 7470 939504</b>.';
+    document.getElementById('readyText').hidden=false;document.getElementById('readyActs').hidden=false;
+    document.getElementById('readyText').textContent=text;
+    document.getElementById('mailLink').href='mailto:info@addeo.co.uk?subject='+encodeURIComponent('Project enquiry'+(ty?': '+ty:''))+'&body='+encodeURIComponent(text);
+    ready.hidden=false;
+    document.getElementById('copyNote').textContent='';
+    ready.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var n=document.getElementById('f-name').value.trim(),em=document.getElementById('f-email').value.trim(),
@@ -886,11 +901,20 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     }
     err.hidden=true;
     var text='Name: '+n+'\nEmail: '+em+(ph?'\nPhone: '+ph:'')+(ty?'\nProject type: '+ty:'')+'\n\n'+(ms||'(No details added)');
-    document.getElementById('readyText').textContent=text;
-    document.getElementById('mailLink').href='mailto:info@addeo.co.uk?subject='+encodeURIComponent('Project enquiry'+(ty?': '+ty:''))+'&body='+encodeURIComponent(text);
-    ready.hidden=false;
-    document.getElementById('copyNote').textContent='';
-    ready.scrollIntoView({behavior:'smooth',block:'nearest'});
+    if(!FORM_ENDPOINT){showPrepared(text,ty);return}
+    if(document.getElementById('f-hp').value){return}
+    var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Sending...';
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:em,phone:ph,project_type:ty,message:ms,_subject:'Website enquiry'+(ty?': '+ty:'')})})
+    .then(function(r){if(!r.ok)throw new Error('bad status');
+      document.getElementById('readyHead').textContent='Enquiry sent';
+      document.getElementById('readyMsg').innerHTML='Thank you, '+n.replace(/[<>&]/g,'')+'. We have your enquiry and will reply by email during office hours. For anything urgent, phone <b>+44 7470 939504</b>.';
+      document.getElementById('readyText').hidden=true;document.getElementById('readyActs').hidden=true;
+      document.getElementById('copyNote').textContent='';
+      ready.hidden=false;form.reset();ready.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }).catch(function(){
+      showPrepared(text,ty,'Sorry, your enquiry did not send. Please copy it into an email to <b>info@addeo.co.uk</b>, or phone <b>+44 7470 939504</b>.');
+    }).then(function(){btn.disabled=false;btn.textContent='Send enquiry'});
   });
   document.getElementById('copyBtn').addEventListener('click',function(){
     var note=document.getElementById('copyNote'),t=document.getElementById('readyText').textContent;
