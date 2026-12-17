@@ -62,7 +62,7 @@ header.site .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand img{width:48px;height:48px}
 .brand b{font:800 1.45rem/1 var(--display);font-stretch:90%;letter-spacing:.12em}
 nav.main ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-nav.main a{display:block;white-space:nowrap;padding:10px 12px;text-decoration:none;font-weight:500;font-size:.96rem;border-bottom:2px solid transparent}
+nav.main a{display:block;white-space:nowrap;padding:10px 8px;text-decoration:none;font-weight:500;font-size:.96rem;border-bottom:2px solid transparent}
 nav.main a:hover{border-color:var(--amber)}
 .menu-btn{display:none;background:none;border:2px solid var(--ink);width:46px;height:46px;padding:0;place-items:center;cursor:pointer;color:var(--ink)}
 .menu-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -360,8 +360,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 @media (max-width:420px){.gal-grid{grid-template-columns:1fr 1fr}}
 
 /* Phones: hide what repeats something already on the page, to keep the scroll short. Desktop is unchanged. */
-.m-only{display:none}
-@media (max-width:1180px){.m-only{display:list-item}}
 @media (max-width:720px){
   .trades{display:none}                        /* repeats the headline and the five photo panels */
   .sos-call,.sos-steps{display:none}          /* the header button and hero strip already call; the FAQ explains the process */
@@ -393,11 +391,10 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     <a class="brand" href="#top" aria-label="Addeo, back to top"><img src="img/logo.png" alt="" width="48" height="48"><b>ADDEO</b></a>
     <nav class="main" id="nav" aria-label="Main">
       <ul>
-        <li><a href="#approach">Approach</a></li>
         <li><a href="#services">Services</a></li>
         <li><a class="sos-link" href="#emergency">Emergency</a></li>
         <li><a href="#maintenance">Maintenance</a></li>
-        <li class="m-only"><a href="#projects">Projects</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#why">Why Addeo</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
