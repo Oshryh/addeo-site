@@ -62,10 +62,10 @@ header.site .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand img{width:48px;height:48px}
 .brand b{font:800 1.45rem/1 var(--display);font-stretch:90%;letter-spacing:.12em}
 nav.main ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-nav.main a{display:block;padding:10px 12px;text-decoration:none;font-weight:500;font-size:.96rem;border-bottom:2px solid transparent}
+nav.main a{display:block;white-space:nowrap;padding:10px 12px;text-decoration:none;font-weight:500;font-size:.96rem;border-bottom:2px solid transparent}
 nav.main a:hover{border-color:var(--amber)}
 .menu-btn{display:none;background:none;border:2px solid var(--ink);padding:9px 14px;font:600 .9rem var(--body);cursor:pointer}
-@media (max-width:960px){
+@media (max-width:1180px){
   .menu-btn{display:block}
   header.site .btn{display:none}
   nav.main{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--line);display:none}
@@ -301,7 +301,7 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
 .topbar .live b{font-weight:600}
 header.site .btn.sos{padding:12px 18px;font-size:.95rem}
 nav.main a.sos-link{color:var(--alert);font-weight:700}
-@media (max-width:960px){header.site .btn.sos{display:inline-flex}header.site .wrap{gap:12px}}
+@media (max-width:1180px){header.site .btn.sos{display:inline-flex}header.site .wrap{gap:12px}}
 @media (max-width:560px){.btn.sos .d{display:none}.btn.sos .m{display:inline}.brand b{font-size:1.2rem;letter-spacing:.08em}.brand img{width:40px;height:40px}header.site .btn.sos{padding:11px 14px}}
 
 .sos-hero{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px);padding:18px 22px;background:rgba(200,40,28,.16);border:1px solid rgba(255,120,105,.4);border-left:6px solid #ff5a4a}
@@ -329,6 +329,18 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 @media (max-width:520px){.sos-steps{grid-template-columns:1fr}}
 .sos-note{margin-top:clamp(28px,4vw,44px);padding:18px 22px;background:var(--paper);border-left:6px solid var(--ink);font-size:.98rem;max-width:80ch}
 .sos-note b{font-weight:600}
+
+/* Planned maintenance */
+.mnt{background:var(--navy);color:var(--white)}
+.mnt .sec-head h2{color:var(--white)}
+.mnt .sec-head p{color:#d5dce5}
+.mnt .sec-head .mono{color:var(--amber)}
+.mnt .sos-grid{border-color:rgba(255,255,255,.2)}
+.mnt .sos-card{border-color:rgba(255,255,255,.2)}
+.mnt .sos-card svg{stroke:var(--amber)}
+.mnt .sos-card p{color:#c3cdd9}
+.mnt-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:clamp(28px,4vw,44px)}
+.mnt-cta p{color:#d5dce5;max-width:56ch}
 </style>
 </head>
 <body>
@@ -349,6 +361,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
         <li><a href="#approach">Approach</a></li>
         <li><a href="#services">Services</a></li>
         <li><a class="sos-link" href="#emergency">Emergency</a></li>
+        <li><a href="#maintenance">Maintenance</a></li>
         <li><a href="#why">Why Addeo</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -356,7 +369,6 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
       </ul>
     </nav>
     <a class="btn sos" href="tel:+447470939504" aria-label="Call our 24/7 emergency line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="d">Emergency 24/7</span><span class="m">Call 24/7</span></a>
-    <a class="btn dark" href="#contact">Get a quote</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
@@ -590,6 +602,31 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   </div>
 </section>
 
+<!-- PLANNED MAINTENANCE -->
+<section class="mnt" id="maintenance">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Planned maintenance</p>
+      <h2>Fix it before it fails</h2>
+      <p>Most emergencies start as small faults that nobody had time to check. A regular visit from one team that covers every trade keeps homes, shops and offices running, and means fewer call-outs at 2 am. Tell us about the property and we will propose a visit schedule that suits it.</p>
+    </div>
+
+    <div class="sos-grid">
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg><h3>Air-conditioning and HVAC servicing</h3><p>Scheduled cleans, filter changes and performance checks, so units run efficiently and fail less often.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Electrical safety checks</h3><p>Routine inspection of circuits, sockets and consumer units, with faults put right on the same visit where we can.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Plumbing and drainage upkeep</h3><p>Leak checks, tap and valve repairs and drain clearing, before small problems become floods.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h3>Building and fabric repairs</h3><p>Doors, windows, sealing, plaster and paintwork, kept in good order.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><h3>Shop and office fixtures</h3><p>Shelving, rails, counters and lighting checked and repaired, so the space is always ready to trade.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Landlords and property managers</h3><p>One contact and one visit schedule across every trade, for a single property or a whole portfolio.</p></div>
+    </div>
+
+    <div class="mnt-cta">
+      <a class="btn" href="#contact">Ask about a maintenance plan</a>
+      <p>Already have a problem? <a href="#emergency" style="text-decoration:underline">Go to emergency call-out</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- WHY -->
 <section class="why" id="why">
   <div class="wrap">
@@ -721,6 +758,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
             <option>Shop or commercial fit-out</option>
             <option>Repair or restoration</option>
             <option>HVAC installation or service</option>
+            <option>Planned maintenance plan</option>
             <option>Something else</option>
           </select>
         </label>
@@ -750,7 +788,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>Addeo provides professional construction, electrical, plumbing and air-conditioning services, delivering reliable, energy-efficient solutions for residential and commercial projects.</p></div>
-      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out 24/7</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out 24/7</a></li><li><a href="#maintenance">Planned maintenance</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
     </div>
