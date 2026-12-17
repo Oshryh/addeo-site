@@ -64,9 +64,13 @@ header.site .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 nav.main ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 nav.main a{display:block;white-space:nowrap;padding:10px 12px;text-decoration:none;font-weight:500;font-size:.96rem;border-bottom:2px solid transparent}
 nav.main a:hover{border-color:var(--amber)}
-.menu-btn{display:none;background:none;border:2px solid var(--ink);padding:9px 14px;font:600 .9rem var(--body);cursor:pointer}
+.menu-btn{display:none;background:none;border:2px solid var(--ink);width:46px;height:46px;padding:0;place-items:center;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.menu-btn .cross{display:none}
+.menu-btn[aria-expanded="true"] .bars{display:none}
+.menu-btn[aria-expanded="true"] .cross{display:inline}
 @media (max-width:1180px){
-  .menu-btn{display:block}
+  .menu-btn{display:grid}
   header.site .btn{display:none}
   nav.main{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--line);display:none}
   nav.main.open{display:block}
@@ -361,7 +365,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 
 <div class="topbar">
   <div class="wrap">
-    <span class="live"><i class="dot" aria-hidden="true"></i><b>Emergency call-out, 24 hours, 7 days a week:</b> <a href="tel:+447470939504">+44 7470 939504</a></span>
+    <span class="live"><i class="dot" aria-hidden="true"></i><b>Emergency call-out, 7 days a week:</b> <a href="tel:+447470939504">+44 7470 939504</a></span>
     <span>10 Boone Street, London, UK &nbsp;·&nbsp; <a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></span>
   </div>
 </div>
@@ -381,8 +385,8 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn sos" href="tel:+447470939504" aria-label="Call our 24/7 emergency line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="d">Emergency 24/7</span><span class="m">Call 24/7</span></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="btn sos" href="tel:+447470939504" aria-label="Call our emergency line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="d">Emergency line</span><span class="m">Call now</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
 </header>
 
@@ -408,7 +412,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     </div>
 
     <div class="sos-hero">
-      <div class="txt"><b><i class="dot" aria-hidden="true"></i>Burst pipe? Power out? Heating or A/C down?</b><span class="sub">We attend emergencies 24 hours a day, 7 days a week. Call, and we send an engineer.</span></div>
+      <div class="txt"><b><i class="dot" aria-hidden="true"></i>Burst pipe? Power out? Heating or A/C down?</b><span class="sub">We attend emergencies 7 days a week. Call, and we will get an engineer to you.</span></div>
       <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +44 7470 939504</a>
     </div>
 
@@ -434,12 +438,12 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   <div class="wrap">
     <div class="sec-head">
       <p class="mono">Emergency call-out</p>
-      <h2>Something has gone wrong? Call now. We are on call 24/7.</h2>
+      <h2>Something has gone wrong? Call now. We are on call 7 days a week.</h2>
       <div>
-        <p>Burst pipes, power cuts, failed heating and break-ins do not wait for office hours, and neither do we. One call gets an engineer on the way. The same team can make it safe tonight and repair it properly afterwards, so you are not chasing a different contractor for each part of the fix.</p>
+        <p>Burst pipes, power cuts, failed heating and break-ins do not wait for office hours, and neither do we. One call gets an engineer on the way. The same team can make it safe straight away and repair it properly afterwards, so you are not chasing a different contractor for each part of the fix.</p>
         <div class="sos-call">
           <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +44 7470 939504</a>
-          <small>Any hour, any day of the week</small>
+          <small>Open 7 days a week</small>
         </div>
       </div>
     </div>
@@ -454,7 +458,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     </div>
 
     <div class="sos-steps">
-      <div class="step"><span class="mono">1 · Call</span><h3>Any hour</h3><p>Phone the emergency line. Tell us what has happened and where you are.</p></div>
+      <div class="step"><span class="mono">1 · Call</span><h3>Any day of the week</h3><p>Phone the emergency line. Tell us what has happened and where you are.</p></div>
       <div class="step"><span class="mono">2 · Make safe</span><h3>We talk you through it</h3><p>We tell you what to switch off or isolate while an engineer is on the way.</p></div>
       <div class="step"><span class="mono">3 · Attend</span><h3>Engineer on site</h3><p>We stop the problem, secure the property and explain what has to be repaired.</p></div>
       <div class="step"><span class="mono">4 · Repair</span><h3>One team, start to finish</h3><p>If the damage needs building, plumbing, electrical or fit-out work, we do it all and you deal with one company.</p></div>
@@ -621,7 +625,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     <div class="sec-head">
       <p class="mono">Planned maintenance</p>
       <h2>Fix it before it fails</h2>
-      <p>Most emergencies start as small faults that nobody had time to check. A regular visit from one team that covers every trade keeps homes, shops and offices running, and means fewer call-outs at 2 am. Tell us about the property and we will propose a visit schedule that suits it.</p>
+      <p>Most emergencies start as small faults that nobody had time to check. A regular visit from one team that covers every trade keeps homes, shops and offices running, and means fewer emergency call-outs. Tell us about the property and we will propose a visit schedule that suits it.</p>
     </div>
 
     <div class="sos-grid">
@@ -741,14 +745,14 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     <div class="grid">
       <figure>
         <img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="800" height="592" loading="lazy">
-        <div class="call"><small>Emergency line, 24/7</small><a href="tel:+447470939504">+44 7470 939504</a></div>
+        <div class="call"><small>Emergency line, 7 days a week</small><a href="tel:+447470939504">+44 7470 939504</a></div>
       </figure>
       <div>
         <p class="mono" style="color:var(--muted);margin-bottom:12px">05 · Questions</p>
         <h2>Frequently asked questions</h2>
         <details open>
           <summary>Do you do emergency call-outs?</summary>
-          <p>Yes. Our emergency line is answered 24 hours a day, 7 days a week, for plumbing, electrical, heating and cooling failures and for break-in or storm damage. Call +44 7470 939504 and we will send an engineer.</p>
+          <p>Yes. Our emergency line is open 7 days a week for plumbing, electrical, heating and cooling failures and for break-in or storm damage. Call +44 7470 939504 and we will get an engineer to you.</p>
         </details>
         <details>
           <summary>How do I get a quote for my project?</summary>
@@ -783,7 +787,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
           <div><dt class="mono">Office</dt><dd>10 Boone Street, London, UK</dd></div>
           <div><dt class="mono">Email</dt><dd><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></dd></div>
           <div><dt class="mono">Phone</dt><dd><a href="tel:+447470939504">+44 7470 939504</a></dd></div>
-          <div><dt class="mono">Emergency</dt><dd><b>24 hours, 7 days a week</b><br>Call the number above</dd></div>
+          <div><dt class="mono">Emergency</dt><dd><b>7 days a week</b><br>Call the number above</dd></div>
           <div><dt class="mono">Office hours</dt><dd>Mon–Fri 8 am – 5 pm<br>Sat–Sun 8 am – 2 pm</dd></div>
         </dl>
       </div>
@@ -811,7 +815,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
         <p class="fine" id="formErr" role="alert" hidden></p>
         <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn" type="submit" id="submitBtn">Prepare my enquiry</button>
-        <p class="fine">We reply to enquiries during office hours. <b>Emergency? Do not use this form. Call +44 7470 939504, any time.</b></p>
+        <p class="fine">We reply to enquiries during office hours. <b>Emergency? Do not use this form. Call +44 7470 939504 instead.</b></p>
 
         <div class="ready" id="ready" hidden>
           <h3 id="readyHead">Your enquiry is ready</h3>
@@ -834,7 +838,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>Addeo provides professional construction, electrical, plumbing and air-conditioning services, delivering reliable, energy-efficient solutions for residential and commercial projects.</p></div>
-      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out 24/7</a></li><li><a href="#maintenance">Planned maintenance</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out</a></li><li><a href="#maintenance">Planned maintenance</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#projects">Projects</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
     </div>
