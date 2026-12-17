@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addeo</title>
+<meta name="claude:search" content="Marketing website for Addeo, a London construction and trades company covering house construction, plumbing, electrical, HVAC and shop fitting under one team. It has an interactive project programme builder, service pages laid out like a drawing register, client reviews, an FAQ and an enquiry form. Styled like a construction drawing set in navy and amber.">
+<meta name="description" content="Addeo is a London construction company with in-house builders, plumbers, electricians, HVAC engineers and shop fitters. One team, one programme, one point of contact.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the site reads like a drawing set. Each trade is a numbered sheet (S, P, E, M, A), and the hero is a five-panel elevation of the trades side by side. */
+:root{
+  --ink:#101a26;
+  --navy:#16263a;
+  --paper:#eef1f4;
+  --amber:#e8992b;
+  --line:#c9d1da;
+  --muted:#4d5b6b;
+  --white:#ffffff;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,40px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-stretch:80%;font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--ink);padding:8px 14px;z-index:100;font-weight:600}
+.skip:focus{left:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 1rem/1 var(--body);padding:15px 24px;border:2px solid var(--amber);background:var(--amber);color:var(--ink);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.btn:hover{background:var(--white);border-color:var(--white)}
+.btn.ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.45)}
+.btn.ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.btn.dark:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--white)}
+
+/* Header */
+.topbar{background:var(--ink);color:#cbd4de;font-size:.86rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:8px}
+.topbar a{text-decoration:none}
+.topbar a:hover{color:var(--amber)}
+header.site{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:48px;height:48px}
+.brand b{font:800 1.45rem/1 var(--display);font-stretch:90%;letter-spacing:.12em}
+nav.main ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav.main a{display:block;padding:10px 12px;text-decoration:none;font-weight:500;font-size:.96rem;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--amber)}
+.menu-btn{display:none;background:none;border:2px solid var(--ink);padding:9px 14px;font:600 .9rem var(--body);cursor:pointer}
+@media (max-width:960px){
+  .menu-btn{display:block}
+  header.site .btn{display:none}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--line);display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0;padding:8px var(--gutter) 16px}
+  nav.main a{padding:14px 0;border-bottom:1px solid var(--line)}
+}
+
+/* Hero */
+.hero{background:var(--navy);color:var(--white);padding-top:clamp(40px,6vw,80px);overflow:hidden}
+.trades{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:14px 0}
+.trades li{display:flex;align-items:center;gap:10px;padding:2px 26px;border-left:1px solid rgba(255,255,255,.22);font:700 .95rem/1 var(--display);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--white);cursor:default;user-select:none}
+.trades li:first-child{padding-left:0;border-left:0}
+.trades svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:960px){.trades{gap:14px 24px}.trades li{padding:0;border-left:0}}
+.hero h1{font-size:clamp(2.7rem,8.4vw,6.6rem);text-transform:uppercase;font-stretch:72%;font-weight:850;line-height:.95;max-width:16ch}
+.hero h1 span,.hero h1 em{display:inline-block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-top:30px}
+.hero-row p{font-size:clamp(1.05rem,1.6vw,1.22rem);color:#d5dce5;max-width:52ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:800px){.hero-row{grid-template-columns:1fr}.hero-cta{justify-content:flex-start}}
+.panels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:clamp(32px,5vw,56px)}
+.panel{position:relative;display:block;aspect-ratio:.6;overflow:hidden;background:#0c1622;color:var(--white);text-decoration:none;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.panel:nth-child(2){animation-delay:.07s}.panel:nth-child(3){animation-delay:.14s}.panel:nth-child(4){animation-delay:.21s}.panel:nth-child(5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.panel:hover img{transform:scale(1.05)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,18,28,.92) 0%,rgba(10,18,28,.1) 45%,transparent 70%)}
+.panel span{position:absolute;left:14px;right:12px;bottom:14px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.panel .mono{color:var(--amber)}
+.panel strong{font:800 clamp(1rem,1.9vw,1.45rem)/1.05 var(--display);font-stretch:80%;text-transform:uppercase}
+.panel::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--amber);z-index:2;transition:width .35s}
+.panel:hover::before,.panel:focus-visible::before{width:100%}
+@media (max-width:720px){
+  .panels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);padding-bottom:6px}
+  .panel{flex:0 0 62%;min-width:0;scroll-snap-align:start;aspect-ratio:.68}
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(32px,5vw,56px);border-top:1px solid rgba(255,255,255,.16)}
+.stats div{padding:26px 20px 30px 0;border-right:1px solid rgba(255,255,255,.16);padding-left:20px}
+.stats div:first-child{padding-left:0}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(2.2rem,5vw,3.8rem)/1 var(--display);font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--white)}
+.stats b i{font-style:normal;color:var(--amber)}
+.stats span{display:block;margin-top:8px;color:#b9c4d0;font-size:.92rem}
+@media (max-width:720px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div{border-right:0;padding-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .stats div:nth-child(odd){border-right:1px solid rgba(255,255,255,.16);padding-right:16px}
+  .stats div:nth-child(even){padding-left:20px}
+}
+
+/* Sections */
+section{padding-block:clamp(56px,8vw,104px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{font-size:clamp(2.1rem,5vw,3.9rem);text-transform:uppercase;font-stretch:76%}
+.sec-head p{color:var(--muted);max-width:56ch}
+.sec-head .mono{grid-column:1/-1;color:var(--muted);display:flex;gap:12px;align-items:center}
+.sec-head .mono::before{content:"";width:28px;height:2px;background:var(--amber)}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
+
+/* Programme builder */
+.builder{background:var(--white);border:1px solid var(--line);padding:clamp(18px,3vw,34px)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.presets button{font:500 .95rem var(--body);padding:10px 16px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.presets button:hover{border-color:var(--ink)}
+.presets button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.chart-scroll{overflow-x:auto}
+.chart{min-width:560px}
+.axis,.row{display:grid;grid-template-columns:minmax(150px,210px) 1fr;align-items:center}
+.axis .weeks{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted)}
+.axis .weeks span{font:400 .7rem var(--mono);text-align:center;padding-bottom:6px;border-left:1px solid var(--line)}
+.row{border-top:1px solid var(--line);min-height:54px}
+.tog{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:8px 8px 8px 0;font:500 .95rem/1.2 var(--body);cursor:pointer;color:var(--ink)}
+.tog .box{flex:none;width:20px;height:20px;border:2px solid var(--ink);display:grid;place-items:center;font-size:.8rem;line-height:1}
+.tog[aria-pressed="true"] .box{background:var(--ink);color:var(--white)}
+.tog[aria-pressed="true"] .box::after{content:"✓"}
+.tog small{display:block;font:400 .7rem var(--mono);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.track{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;height:100%;min-height:54px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
+.bar{height:26px;background:var(--navy);position:relative;transition:opacity .2s}
+.bar.on{background:var(--navy)}
+.bar.off{background:transparent;border:1.5px dashed var(--line);opacity:.9}
+.bar b{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:500 .68rem var(--mono);color:var(--white);white-space:nowrap}
+.bar.off b{color:var(--muted)}
+.bar.amber{background:var(--amber)}
+.bar.amber b{color:var(--ink)}
+.summary{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:22px;border-top:2px solid var(--ink)}
+.summary p{font:600 1.1rem/1.4 var(--body)}
+.summary p small{display:block;font:400 .86rem var(--body);color:var(--muted);margin-top:2px}
+
+/* How a project runs */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,6vw,72px);counter-reset:s}
+.step{padding:22px 24px 8px 0;border-top:2px solid var(--ink)}
+.step .mono{color:var(--muted)}
+.step h3{font-size:1.55rem;margin:10px 0 10px;text-transform:uppercase}
+.step p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:12px 24px}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* Services register */
+.services{background:var(--white)}
+.reg{border-top:2px solid var(--ink)}
+.sheet{display:grid;grid-template-columns:90px minmax(0,340px) minmax(0,1fr);gap:20px 40px;padding-block:32px;border-bottom:1px solid var(--line);align-items:start}
+.sheet .code{font:500 1.1rem var(--mono);color:var(--muted);padding-top:4px}
+.sheet figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+.sheet figure img{width:100%;height:100%;object-fit:cover}
+.sheet h3{font-size:clamp(1.8rem,3.4vw,2.7rem);text-transform:uppercase;margin-bottom:12px}
+.sheet p{color:var(--muted);max-width:56ch}
+.covers{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.covers li{position:relative;padding-left:20px;font-size:.96rem}
+.covers li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--amber)}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet .code{padding:0}.covers{grid-template-columns:1fr}.sheet figure{max-width:520px}}
+
+/* Small repairs */
+.repairs{background:var(--paper)}
+.repairs .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.repairs figure{margin:0;position:relative}
+.repairs figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rating{position:absolute;left:-18px;bottom:24px;background:var(--white);border:1px solid var(--line);padding:12px 18px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(16,26,38,.12)}
+.rating img{width:96px;height:auto;aspect-ratio:auto}
+.rating b{display:block;font:800 1.2rem/1 var(--display);font-stretch:85%}
+.rating small{color:var(--muted);font-size:.8rem}
+.repairs h2{font-size:clamp(2rem,4.4vw,3.4rem);text-transform:uppercase;font-stretch:76%;margin:14px 0 18px}
+.repairs p{color:var(--muted);max-width:52ch}
+.chips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--white);border:1px solid var(--line);padding:10px 16px;font-weight:500;font-size:.95rem}
+@media (max-width:860px){.repairs .grid{grid-template-columns:1fr}.rating{left:12px}}
+
+/* Why */
+.why{background:var(--navy);color:var(--white)}
+.why .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px 72px;align-items:start}
+.why .lead{position:sticky;top:104px}
+.why .lead img{width:min(100%,430px);margin-bottom:24px}
+.why h2{font-size:clamp(2.1rem,4.6vw,3.6rem);text-transform:uppercase;font-stretch:76%}
+.why .lead p{color:#c1ccd8;margin-top:16px;max-width:42ch}
+.reasons{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.reasons li{display:grid;grid-template-columns:56px 1fr;gap:6px 14px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.reasons .mono{color:var(--amber);padding-top:6px}
+.reasons h3{font-size:1.5rem;text-transform:uppercase;font-stretch:85%;margin-bottom:6px}
+.reasons p{color:#c1ccd8;max-width:56ch}
+@media (max-width:860px){.why .grid{grid-template-columns:1fr}.why .lead{position:static}}
+
+/* Give back */
+.give{background:var(--amber);color:var(--ink);padding-block:clamp(44px,6vw,80px)}
+.give .grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:center}
+.give .pct{font:850 clamp(6rem,17vw,13rem)/.8 var(--display);font-stretch:70%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.give h2{font-size:clamp(1.7rem,3.6vw,2.7rem);text-transform:uppercase;font-stretch:78%;margin-bottom:14px}
+.give p{max-width:60ch;font-size:1.08rem}
+@media (max-width:700px){.give .grid{grid-template-columns:1fr}}
+
+/* Reviews */
+.reviews{background:var(--white)}
+.rev-tools{display:flex;gap:8px}
+.rev-tools button{width:48px;height:48px;border:2px solid var(--ink);background:none;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+.rev-tools button:hover{background:var(--ink);color:var(--white)}
+.rev-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+.scroller:focus-visible{outline-offset:-3px}
+.quote{flex:0 0 min(86%,400px);min-width:0;scroll-snap-align:start;border:1px solid var(--line);background:var(--paper);padding:28px;display:flex;flex-direction:column;gap:18px}
+.quote .stars{color:var(--amber);letter-spacing:.2em;font-size:1.05rem;-webkit-text-stroke:.5px #b9720f}
+.quote blockquote{margin:0;font-size:1.04rem;line-height:1.55;flex:1}
+.quote footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.quote footer b{font:700 1.05rem var(--display);font-stretch:90%}
+.quote footer span{color:var(--muted);font-size:.9rem}
+.quote .tag{color:var(--muted)}
+.rev-photo{margin-top:32px;position:relative;overflow:hidden}
+.rev-photo img{width:100%;height:clamp(200px,32vw,380px);object-fit:cover;object-position:center 30%}
+.rev-photo p{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--white);padding:14px 22px;max-width:min(92%,520px);font-weight:500}
+
+/* FAQ */
+.faq .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 72px;align-items:center}
+.faq figure{margin:0;position:relative}
+.faq figure img{width:100%;aspect-ratio:4/3.3;object-fit:cover}
+.call{position:absolute;right:-14px;top:24px;background:var(--white);padding:14px 18px;border-left:4px solid var(--amber);box-shadow:0 10px 30px rgba(16,26,38,.15)}
+.call small{display:block;color:var(--muted);font-size:.8rem}
+.call a{font:800 1.3rem/1.2 var(--display);font-stretch:88%;text-decoration:none}
+.faq h2{font-size:clamp(2rem,4.4vw,3.4rem);text-transform:uppercase;font-stretch:76%;margin-bottom:26px}
+details{border-top:1px solid var(--ink)}
+details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 1.1rem/1.35 var(--body)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.8rem/1 var(--mono);flex:none}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--muted);max-width:56ch}
+@media (max-width:860px){.faq .grid{grid-template-columns:1fr}.call{right:12px}}
+
+/* Contact */
+.contact{background:var(--ink);color:var(--white)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 72px;align-items:start}
+.contact h2{font-size:clamp(2.3rem,5.2vw,4.2rem);text-transform:uppercase;font-stretch:74%;margin-bottom:22px}
+.contact .lede{color:#c1ccd8;max-width:44ch}
+.details{margin:34px 0 0;display:grid;gap:20px}
+.details div{border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+.details dt{color:var(--amber);margin-bottom:4px}
+.details dd{margin:0;font-size:1.08rem}
+.details a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.details a:hover{border-color:var(--amber);color:var(--amber)}
+form{background:var(--white);color:var(--ink);padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+input,textarea,select{font:400 1rem var(--body);padding:13px 14px;border:1.5px solid #9aa7b5;background:var(--white);color:var(--ink);width:100%;border-radius:0}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+.fine{font-size:.85rem;color:var(--muted)}
+.ready{border:2px solid var(--ink);padding:20px;display:grid;gap:14px}
+.ready[hidden]{display:none}
+.ready h3{font-size:1.5rem;text-transform:uppercase;font-stretch:85%}
+.ready pre{margin:0;white-space:pre-wrap;font:400 .88rem/1.55 var(--mono);background:var(--paper);padding:14px;max-height:240px;overflow:auto}
+.ready .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Footer */
+footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.94rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.fgrid h4{margin:0 0 12px;color:var(--white);font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:var(--amber)}
+.fbrand{display:flex;gap:14px;align-items:flex-start}
+.fbrand img{width:56px;height:56px;flex:none}
+.fbrand p{max-width:36ch}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>10 Boone Street, London, UK</span>
+    <span><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a> &nbsp;·&nbsp; <a href="tel:+447470939504">+44 7470 939504</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Addeo, back to top"><img src="img/logo.png" alt="" width="48" height="48"><b>ADDEO</b></a>
+    <nav class="main" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Addeo</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn dark" href="#contact">Get a quote</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <ul class="trades" aria-label="Trades we cover">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Construction</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Electrical</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Plumbing</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><g id="blade"><path d="M12 10.2c-.2-3.2.4-6.4 3-6.4 2 0 2.2 2.4.6 4-1 1-2.2 1.7-3.6 2.4z"/></g><use href="#blade" transform="rotate(120 12 12)"/><use href="#blade" transform="rotate(240 12 12)"/></svg>HVAC</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Shop fitting</li>
+    </ul>
+    <h1><span>Build it.</span> <span>Wire it.</span> <span>Plumb it.</span> <span>Cool it.</span> <em>Fit it out.</em></h1>
+    <div class="hero-row">
+      <p>Addeo is one team of builders, plumbers, electricians, HVAC engineers and shop fitters. We run your whole project from the first site visit to the final handover, so you deal with one company instead of five.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Get a quote</a>
+        <a class="btn ghost" href="#approach">See how it fits together</a>
+      </div>
+    </div>
+
+    <div class="panels" aria-label="The five trades Addeo covers">
+      <a class="panel" href="#s-construction"><img src="img/panel-construction.jpg" alt="A builder fixing timber roof joists" width="351" height="530"><span><i class="mono" style="font-style:normal">S-01</i><strong>House construction</strong></span></a>
+      <a class="panel" href="#s-plumbing"><img src="img/panel-plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="318" height="530"><span><i class="mono" style="font-style:normal">P-01</i><strong>Plumbing</strong></span></a>
+      <a class="panel" href="#s-electrical"><img src="img/panel-electrical.jpg" alt="An electrician testing a consumer unit" width="344" height="530"><span><i class="mono" style="font-style:normal">E-01</i><strong>Electrical</strong></span></a>
+      <a class="panel" href="#s-hvac"><img src="img/panel-hvac.jpg" alt="An engineer servicing an outdoor air-conditioning unit" width="298" height="530"><span><i class="mono" style="font-style:normal">M-01</i><strong>HVAC</strong></span></a>
+      <a class="panel" href="#s-shopfit"><img src="img/panel-shopfit.jpg" alt="A shop fitter installing timber shelving and rails" width="320" height="530"><span><i class="mono" style="font-style:normal">A-01</i><strong>Shop fitting</strong></span></a>
+    </div>
+
+    <div class="stats">
+      <div><b>26<i>+</i></b><span>Years in business</span></div>
+      <div><b>537</b><span>Projects completed</span></div>
+      <div><b>2.8<i>K</i></b><span>Customers served</span></div>
+      <div><b>2<i>+</i></b><span>Branches</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- APPROACH + PROGRAMME BUILDER -->
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">01 · Approach</p>
+      <h2>Most projects need more than one trade</h2>
+      <p>Walls need power, bathrooms need drainage, extensions need heating and cooling. When one team holds all of it, the work is sequenced on a single programme instead of passed between contractors. Pick a project type to see how the trades overlap.</p>
+    </div>
+
+    <div class="builder">
+      <div class="presets" id="presets" role="group" aria-label="Project type"></div>
+      <div class="chart-scroll">
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="summary">
+        <p id="sumText"></p>
+        <button class="btn dark" id="useScope" type="button">Request a quote for this scope</button>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span class="mono">Step 1</span><h3>Free consultation</h3><p>Tell us about the project. We arrange a site visit and give you an accurate quote at no cost.</p></div>
+      <div class="step"><span class="mono">Step 2</span><h3>Plan and schedule</h3><p>We assess scope and complexity, then give you a detailed schedule that covers every trade involved.</p></div>
+      <div class="step"><span class="mono">Step 3</span><h3>Build</h3><p>The trades work in sequence on one programme, and we keep you informed throughout the process.</p></div>
+      <div class="step"><span class="mono">Step 4</span><h3>Handover and warranty</h3><p>We finish clean and explain how to maintain the work. Completed projects carry a warranty, with terms that depend on the type of work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">02 · Services</p>
+      <h2>Five disciplines, one site team</h2>
+      <p>Each trade is a full service on its own. Together they cover a project from groundworks to the last fixture, residential or commercial.</p>
+    </div>
+
+    <div class="reg">
+      <article class="sheet" id="s-construction">
+        <span class="code">S-01</span>
+        <figure><img src="img/building.jpg" alt="A house under construction with scaffolding and a crane" width="1024" height="682" loading="lazy"></figure>
+        <div>
+          <h3>House construction</h3>
+          <p>New builds, extensions and structural work delivered by one site team. Carpentry, civil works and renovation sit alongside the build, so nothing waits on another contractor.</p>
+          <ul class="covers">
+            <li>Extensions and new builds</li>
+            <li>Structural repair and water-damage rectification</li>
+            <li>Carpentry and joinery</li>
+            <li>Civil works and groundworks</li>
+            <li>Renovation and restoration</li>
+            <li>Gardening and landscaping</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-plumbing">
+        <span class="code">P-01</span>
+        <figure><img src="img/plumbing.jpg" alt="A plumber fitting pipework beside an open tool bag" width="760" height="1062" loading="lazy" style="object-position:center 30%"></figure>
+        <div>
+          <h3>Plumbing and drainage</h3>
+          <p>From a leaking pipe to complete bathroom and kitchen installations, with drainage that keeps water where it belongs.</p>
+          <ul class="covers">
+            <li>Pipework and fittings</li>
+            <li>Bathroom and kitchen plumbing</li>
+            <li>Leak finding and repair</li>
+            <li>Drainage</li>
+            <li>Garden irrigation</li>
+            <li>Plumbing for extensions and fit-outs</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-electrical">
+        <span class="code">E-01</span>
+        <figure><img src="img/electrician.jpg" alt="An electrician fitting pendant lights in a new room" width="760" height="1298" loading="lazy" style="object-position:center 20%"></figure>
+        <div>
+          <h3>Electrical</h3>
+          <p>Tidy, safe electrical work for homes and commercial spaces, from a single fixture to the wiring for a whole new building.</p>
+          <ul class="covers">
+            <li>New circuits and distribution boards</li>
+            <li>Sockets, lighting and fixture replacement</li>
+            <li>Fault finding and repairs</li>
+            <li>Wiring for extensions and fit-outs</li>
+            <li>Appliance connections</li>
+            <li>Commercial and residential</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-hvac">
+        <span class="code">M-01</span>
+        <figure><img src="img/hvac.jpg" alt="An engineer servicing a ceiling air-conditioning cassette" width="900" height="600" loading="lazy"></figure>
+        <div>
+          <h3>HVAC</h3>
+          <p>Heating, cooling and ventilation designed for comfort and low running costs. Clients get clear maintenance guidance when the system is handed over.</p>
+          <ul class="covers">
+            <li>Air-conditioning supply and installation</li>
+            <li>Full heating and cooling systems</li>
+            <li>Servicing and maintenance</li>
+            <li>Energy-efficient solutions</li>
+            <li>Homes, offices and shops</li>
+            <li>Maintenance guidance at handover</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-shopfit">
+        <span class="code">A-01</span>
+        <figure><img src="img/shopfitting.jpg" alt="A commercial unit mid fit-out with ladders and new timber wall panelling" width="483" height="289" loading="lazy"></figure>
+        <div>
+          <h3>Shop fitting</h3>
+          <p>Retail and commercial interiors built to open on time. Joinery, partitions and finishes run in step with the electrics, lighting and air conditioning.</p>
+          <ul class="covers">
+            <li>Retail and commercial fit-outs</li>
+            <li>Partitions, shelving and joinery</li>
+            <li>Lighting and power coordinated in</li>
+            <li>Air conditioning for the new layout</li>
+            <li>Finishing and final checks</li>
+            <li>One programme to opening day</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SMALL REPAIRS -->
+<section class="repairs">
+  <div class="wrap">
+    <div class="grid">
+      <figure>
+        <img src="img/aircon.jpg" alt="An engineer on a stepladder cleaning a ceiling air-conditioning unit" width="800" height="592" loading="lazy">
+        <div class="rating"><img src="img/avatars.png" alt="" width="96" height="35"><div><b>4.8 rated</b><small>By our clients</small></div></div>
+      </figure>
+      <div>
+        <p class="mono" style="color:var(--muted)">Not just big builds</p>
+        <h2>Small repairs and elaborate restorations</h2>
+        <p>Whether it is a minor repair or a complete property restoration, the same skilled team delivers careful craftsmanship, attention to detail and results that last.</p>
+        <ul class="chips">
+          <li>Fixture replacement</li>
+          <li>Electrical work</li>
+          <li>Handyman service</li>
+          <li>Appliance repair</li>
+          <li>Window repair</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="grid">
+      <div class="lead">
+        <img src="img/crest.png" alt="Addeo Solutions crest showing the five trades: house construction, plumbing, electrical, HVAC and shop fitters" width="900" height="600" loading="lazy">
+        <p class="mono" style="color:var(--amber)">03 · Why Addeo</p>
+        <h2 style="margin-top:12px">Why clients trust us with the whole job</h2>
+        <p>Twenty-six years across several trades gives us a simple advantage. We know what each trade needs from the others, and we plan for it before work starts.</p>
+      </div>
+      <ol class="reasons">
+        <li><span class="mono">01</span><div><h3>High-quality craftsmanship</h3><p>We deliver durable, precise work using quality materials, so every project is built to last and not just to look good on day one.</p></div></li>
+        <li><span class="mono">02</span><div><h3>Experienced professionals</h3><p>Our skilled team brings real-world experience in construction, repairs and renovations, and handles projects efficiently and correctly the first time.</p></div></li>
+        <li><span class="mono">03</span><div><h3>Transparent pricing</h3><p>We provide clear, upfront pricing with no hidden costs, so you always know exactly what you are paying for.</p></div></li>
+        <li><span class="mono">04</span><div><h3>On-time project delivery</h3><p>We plan carefully and stick to timelines, minimising delays and keeping your project moving without unnecessary interruptions.</p></div></li>
+        <li><span class="mono">05</span><div><h3>Making life easier</h3><p>We manage the entire process from start to finish, reducing stress and complexity so you can focus on your daily life while we handle the work.</p></div></li>
+        <li><span class="mono">06</span><div><h3>Social impact commitment</h3><p>We donate 2% of our profits to orphan homes, so every project also supports children in need.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- GIVE BACK -->
+<div class="give">
+  <div class="wrap">
+    <div class="grid">
+      <div class="pct" aria-hidden="true">2%</div>
+      <div>
+        <h2>Building shouldn't stop at the front door</h2>
+        <p>At Addeo, we believe building and maintenance services shouldn't stop at the front door. For every job we complete, 2% of the profit is donated to orphan homes, supporting children who need stability, care and a place to feel safe.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-top">
+      <div class="sec-head" style="margin:0;display:block">
+        <p class="mono" style="margin-bottom:14px">04 · Reviews</p>
+        <h2>Clients who used more than one of our trades</h2>
+      </div>
+      <div class="rev-tools" aria-label="Scroll reviews">
+        <button type="button" id="revPrev" aria-label="Previous review">←</button>
+        <button type="button" id="revNext" aria-label="Next review">→</button>
+      </div>
+    </div>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Client reviews">
+      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>Addeo handled the full construction of our extension, and the quality is outstanding. The structure feels extremely solid, the finish is clean, and the team kept everything organised throughout the project.</blockquote><footer><b>Genti</b><span>Property owner</span><span class="mono tag">Extension</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>Addeo installed a full HVAC system in our home and handled everything professionally. The cooling and heating work flawlessly, and they took the time to explain maintenance clearly. Clean work, fair pricing, and no surprises.</blockquote><footer><b>Dhurata</b><span>Doctor</span><span class="mono tag">HVAC</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>Addeo renovated our kitchen and the result exceeded expectations. The team was punctual, professional, and kept everything clean throughout the project.</blockquote><footer><b>Nahomi</b><span>Teacher</span><span class="mono tag">Kitchen renovation</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>We hired Addeo for structural repairs after water damage. They explained everything clearly and delivered solid, long-lasting results.</blockquote><footer><b>Charles</b><span>Sole trader</span><span class="mono tag">Structural repair</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>From design suggestions to final finishing touches, Addeo handled our home renovation with real care. Highly recommended.</blockquote><footer><b>Roger</b><span>Investor</span><span class="mono tag">Home renovation</span></footer></figure>
+      <figure class="quote" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>No surprises, no delays. Just professional work and clear communication throughout the entire process.</blockquote><footer><b>Simon</b><span>IT professional</span></footer></figure>
+    </div>
+    <div class="rev-photo">
+      <img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy">
+      <p>Highly recommended handyman and building service, from a single repair to a full renovation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="grid">
+      <figure>
+        <img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="800" height="592" loading="lazy">
+        <div class="call"><small>Call any time</small><a href="tel:+447470939504">+44 7470 939504</a></div>
+      </figure>
+      <div>
+        <p class="mono" style="color:var(--muted);margin-bottom:12px">05 · Questions</p>
+        <h2>Frequently asked questions</h2>
+        <details open>
+          <summary>How do I get a quote for my project?</summary>
+          <p>We offer free consultations and estimates. Contact us with details about your project, and we'll schedule a site visit to provide an accurate quote.</p>
+        </details>
+        <details>
+          <summary>How long will my renovation project take?</summary>
+          <p>Project timelines vary depending on the scope and complexity of the work. After assessing your project, we will provide a detailed schedule and keep you informed throughout the process.</p>
+        </details>
+        <details>
+          <summary>Do you provide warranties on your work?</summary>
+          <p>Yes, we stand behind the quality of our workmanship and offer warranties on completed projects. Warranty details may vary depending on the type of work performed.</p>
+        </details>
+        <details>
+          <summary>Can I stay in my home during the renovation?</summary>
+          <p>In many cases, yes. However, for extensive renovations that affect essential areas such as kitchens, bathrooms or utilities, temporary relocation may be recommended.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="mono" style="color:var(--amber);margin-bottom:14px">06 · Contact</p>
+        <h2>Tell us about the project</h2>
+        <p class="lede">Describe what you need, even if it spans several trades. We will arrange a site visit and come back with a quote and a schedule.</p>
+        <dl class="details">
+          <div><dt class="mono">Office</dt><dd>10 Boone Street, London, UK</dd></div>
+          <div><dt class="mono">Email</dt><dd><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></dd></div>
+          <div><dt class="mono">Phone</dt><dd><a href="tel:+447470939504">+44 7470 939504</a></dd></div>
+          <div><dt class="mono">Hours</dt><dd>Mon–Fri 8 am – 5 pm<br>Sat–Sun 8 am – 2 pm</dd></div>
+        </dl>
+      </div>
+
+      <form id="enquiry" novalidate>
+        <div class="two">
+          <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-type">Project type
+          <select id="f-type" name="type">
+            <option value="">Choose one</option>
+            <option>Home extension</option>
+            <option>Bathroom or kitchen refit</option>
+            <option>New build</option>
+            <option>Shop or commercial fit-out</option>
+            <option>Repair or restoration</option>
+            <option>HVAC installation or service</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label for="f-msg">Project details<textarea id="f-msg" name="message" placeholder="What are you planning, where is it, and when would you like to start?"></textarea></label>
+        <p class="fine" id="formErr" role="alert" hidden></p>
+        <button class="btn" type="submit">Prepare my enquiry</button>
+        <p class="fine">We reply during office hours. You can also call or email us directly.</p>
+
+        <div class="ready" id="ready" hidden>
+          <h3>Your enquiry is ready</h3>
+          <p>Copy it into an email to <b>info@addeo.co.uk</b>, or open it in your email app. You can also phone <b>+44 7470 939504</b>.</p>
+          <pre id="readyText"></pre>
+          <div class="acts">
+            <button class="btn dark" type="button" id="copyBtn">Copy enquiry</button>
+            <a class="btn line" id="mailLink" href="mailto:info@addeo.co.uk">Open in email app</a>
+          </div>
+          <p class="fine" id="copyNote" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>Addeo provides professional construction, electrical, plumbing and air-conditioning services, delivering reliable, energy-efficient solutions for residential and commercial projects.</p></div>
+      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Addeo</span><span>2% of profits donated to orphan homes</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Mobile menu */
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+
+  /* Programme builder. Weeks are illustrative; real schedules are set after a site visit. */
+  var TRADES=[
+    {id:'S',code:'S-01',name:'House construction'},
+    {id:'P',code:'P-01',name:'Plumbing and drainage'},
+    {id:'E',code:'E-01',name:'Electrical'},
+    {id:'M',code:'M-01',name:'HVAC'},
+    {id:'A',code:'A-01',name:'Shop fitting'}
+  ];
+  var PRESETS=[
+    {key:'ext',label:'Home extension',type:'Home extension',bars:{S:[1,8],P:[4,9],E:[4,10],M:[5,10],A:[9,11]},on:'SPEM'},
+    {key:'bath',label:'Bathroom refit',type:'Bathroom or kitchen refit',bars:{S:[1,3],P:[2,6],E:[3,5],M:[5,6],A:[6,8]},on:'SPE'},
+    {key:'shop',label:'Shop fit-out',type:'Shop or commercial fit-out',bars:{S:[1,4],P:[3,5],E:[3,7],M:[4,7],A:[5,11]},on:'SPEMA'},
+    {key:'new',label:'New build',type:'New build',bars:{S:[1,10],P:[5,11],E:[5,11],M:[6,11],A:[10,12]},on:'SPEM'},
+    {key:'fix',label:'Repair and restoration',type:'Repair or restoration',bars:{S:[1,5],P:[2,4],E:[2,4],M:[4,6],A:[5,7]},on:'SPE'}
+  ];
+  var cur=PRESETS[0],active={};
+  var presetsEl=document.getElementById('presets'),chart=document.getElementById('chart'),sum=document.getElementById('sumText');
+
+  function setPreset(p){
+    cur=p;active={};
+    TRADES.forEach(function(t){active[t.id]=p.on.indexOf(t.id)>-1});
+    render();
+  }
+  function render(){
+    presetsEl.innerHTML='';
+    PRESETS.forEach(function(p){
+      var b=document.createElement('button');b.type='button';b.textContent=p.label;
+      b.setAttribute('aria-pressed',p===cur);
+      b.addEventListener('click',function(){setPreset(p)});
+      presetsEl.appendChild(b);
+    });
+    var html='<div class="axis"><span></span><div class="weeks" aria-hidden="true">';
+    for(var w=1;w<=12;w++)html+='<span>W'+w+'</span>';
+    html+='</div></div>';
+    TRADES.forEach(function(t){
+      var r=cur.bars[t.id],on=active[t.id];
+      html+='<div class="row"><button type="button" class="tog" data-t="'+t.id+'" aria-pressed="'+on+'"><span class="box"></span><span><small>'+t.code+'</small>'+t.name+'</span></button>'
+        +'<div class="track"><div class="bar '+(on?'on':'off')+(on&&t.id==='A'?' amber':'')+'" style="grid-column:'+r[0]+' / '+(r[1]+1)+'"><b>'+(on?'Wk '+r[0]+'–'+r[1]:'')+'</b></div></div></div>';
+    });
+    chart.innerHTML=html;
+    chart.querySelectorAll('.tog').forEach(function(el){
+      el.addEventListener('click',function(){active[el.dataset.t]=!active[el.dataset.t];render();var again=chart.querySelector('[data-t="'+el.dataset.t+'"]');if(again)again.focus()});
+    });
+    var ids=TRADES.filter(function(t){return active[t.id]});
+    var end=0;ids.forEach(function(t){end=Math.max(end,cur.bars[t.id][1])});
+    if(!ids.length){sum.innerHTML='Choose at least one trade.<small>Switch trades on or off to see how the programme changes.</small>'}
+    else{sum.innerHTML=ids.length+(ids.length===1?' trade':' trades')+' · 1 point of contact · about '+end+' weeks'+'<small>Illustrative programme. We confirm real timings after a site visit.</small>'}
+  }
+  setPreset(PRESETS[0]);
+
+  document.getElementById('useScope').addEventListener('click',function(){
+    var ids=TRADES.filter(function(t){return active[t.id]});
+    var end=0;ids.forEach(function(t){end=Math.max(end,cur.bars[t.id][1])});
+    var sel=document.getElementById('f-type'),msg=document.getElementById('f-msg');
+    sel.value=cur.type;
+    var line='Project: '+cur.label+'\nTrades needed: '+(ids.map(function(t){return t.name}).join(', ')||'to be confirmed')+'\nExpected length: about '+end+' weeks (illustrative)\n\nMore details: ';
+    msg.value=line;
+    msg.dispatchEvent(new Event('input',{bubbles:true}));
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('f-name').focus({preventScroll:true})},500);
+  });
+
+  /* Reviews scroller */
+  var sc=document.getElementById('scroller');
+  function step(d){var c=sc.querySelector('.quote');sc.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})}
+  document.getElementById('revPrev').addEventListener('click',function(){step(-1)});
+  document.getElementById('revNext').addEventListener('click',function(){step(1)});
+  sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+  /* Enquiry form: prepares text to copy or email. Nothing is sent from this page. */
+  var form=document.getElementById('enquiry'),err=document.getElementById('formErr'),ready=document.getElementById('ready');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value.trim(),em=document.getElementById('f-email').value.trim(),
+        ph=document.getElementById('f-phone').value.trim(),ty=document.getElementById('f-type').value,
+        ms=document.getElementById('f-msg').value.trim();
+    if(!n||!/^\S+@\S+\.\S+$/.test(em)){
+      err.hidden=false;err.textContent='Add your name and a valid email address so we can reply.';
+      (!n?document.getElementById('f-name'):document.getElementById('f-email')).focus();return;
+    }
+    err.hidden=true;
+    var text='Name: '+n+'\nEmail: '+em+(ph?'\nPhone: '+ph:'')+(ty?'\nProject type: '+ty:'')+'\n\n'+(ms||'(No details added)');
+    document.getElementById('readyText').textContent=text;
+    document.getElementById('mailLink').href='mailto:info@addeo.co.uk?subject='+encodeURIComponent('Project enquiry'+(ty?': '+ty:''))+'&body='+encodeURIComponent(text);
+    ready.hidden=false;
+    document.getElementById('copyNote').textContent='';
+    ready.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var note=document.getElementById('copyNote'),t=document.getElementById('readyText').textContent;
+    try{navigator.clipboard.writeText(t).then(function(){note.textContent='Copied. Paste it into an email to info@addeo.co.uk.'},function(){note.textContent='Copy was blocked. Select the text above and copy it by hand.'})}
+    catch(x){note.textContent='Copy was blocked. Select the text above and copy it by hand.'}
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
