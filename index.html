@@ -341,6 +341,19 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
 .mnt .sos-card p{color:#c3cdd9}
 .mnt-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:clamp(28px,4vw,44px)}
 .mnt-cta p{color:#d5dce5;max-width:56ch}
+
+/* Projects gallery: one gallery, filtered by trade */
+.gallery .presets{margin-bottom:26px}
+.gal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.shot{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:#0c1622}
+.shot[hidden]{display:none}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(to top,rgba(10,18,28,.88),rgba(10,18,28,0));color:var(--white);font:600 .92rem/1.25 var(--body)}
+.shot figcaption i{display:block;font:500 .68rem var(--mono);letter-spacing:.08em;color:var(--amber);margin-bottom:3px}
+.gal-count{margin-top:14px;color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.gal-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -627,6 +640,38 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   </div>
 </section>
 
+<!-- PROJECTS GALLERY. To add a photo: copy one <figure class="shot"> line, change data-trade (construction, plumbing, electrical, hvac or shopfit), the image path and the caption. The filters and count update themselves. -->
+<section class="gallery" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Projects</p>
+      <h2>One team, every trade</h2>
+      <p>Filter by trade, or look at the whole mix. This is what working across construction, plumbing, electrical, HVAC and shop fitting looks like on real sites.</p>
+    </div>
+
+    <div class="presets" id="galFilters" role="group" aria-label="Filter projects by trade">
+      <button type="button" data-t="all" aria-pressed="true">All</button>
+      <button type="button" data-t="construction" aria-pressed="false">Construction</button>
+      <button type="button" data-t="plumbing" aria-pressed="false">Plumbing</button>
+      <button type="button" data-t="electrical" aria-pressed="false">Electrical</button>
+      <button type="button" data-t="hvac" aria-pressed="false">HVAC</button>
+      <button type="button" data-t="shopfit" aria-pressed="false">Shop fitting</button>
+    </div>
+
+    <div class="gal-grid" id="galGrid">
+      <figure class="shot" data-trade="construction"><img src="img/building.jpg" alt="A house under construction with scaffolding and a crane" width="1024" height="682" loading="lazy"><figcaption><i>S-01</i>New house under construction</figcaption></figure>
+      <figure class="shot" data-trade="plumbing"><img src="img/plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="760" height="1010" loading="lazy"><figcaption><i>P-01</i>Waste and trap pipework</figcaption></figure>
+      <figure class="shot" data-trade="electrical"><img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="1000" height="740" loading="lazy"><figcaption><i>E-01</i>Kitchen socket installation</figcaption></figure>
+      <figure class="shot" data-trade="hvac"><img src="img/aircon.jpg" alt="An engineer on a stepladder cleaning a ceiling air-conditioning unit" width="800" height="592" loading="lazy"><figcaption><i>M-01</i>Ceiling air-conditioning clean</figcaption></figure>
+      <figure class="shot" data-trade="shopfit"><img src="img/shopfitting.jpg" alt="A retail unit being fitted out with timber panelling" width="900" height="510" loading="lazy"><figcaption><i>A-01</i>Retail unit fit-out in progress</figcaption></figure>
+      <figure class="shot" data-trade="electrical"><img src="img/electrician.jpg" alt="An electrician installing pendant lights in a white room" width="760" height="1010" loading="lazy"><figcaption><i>E-01</i>Pendant lighting installation</figcaption></figure>
+      <figure class="shot" data-trade="hvac"><img src="img/hvac.jpg" alt="An engineer servicing a ceiling cassette air-conditioning unit" width="900" height="590" loading="lazy"><figcaption><i>M-01</i>Cassette unit servicing</figcaption></figure>
+      <figure class="shot" data-trade="construction"><img src="img/window.jpg" alt="A tradesperson fitting a window frame in a bright room" width="1400" height="628" loading="lazy"><figcaption><i>S-01</i>Window and glazing fit</figcaption></figure>
+    </div>
+    <p class="gal-count" id="galCount" aria-live="polite">Showing all 8 photos</p>
+  </div>
+</section>
+
 <!-- WHY -->
 <section class="why" id="why">
   <div class="wrap">
@@ -790,7 +835,7 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
     <div class="fgrid">
       <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>Addeo provides professional construction, electrical, plumbing and air-conditioning services, delivering reliable, energy-efficient solutions for residential and commercial projects.</p></div>
       <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out 24/7</a></li><li><a href="#maintenance">Planned maintenance</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#projects">Projects</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Addeo</span><span>2% of profits donated to orphan homes</span></div>
@@ -873,6 +918,16 @@ nav.main a.sos-link{color:var(--alert);font-weight:700}
   document.getElementById('revPrev').addEventListener('click',function(){step(-1)});
   document.getElementById('revNext').addEventListener('click',function(){step(1)});
   sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+  /* Projects gallery filter */
+  var gf=document.getElementById('galFilters'),shots=document.querySelectorAll('#galGrid .shot');
+  gf.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var t=b.getAttribute('data-t'),n=0;
+    gf.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    shots.forEach(function(f){var show=t==='all'||f.getAttribute('data-trade')===t;f.hidden=!show;if(show)n++});
+    document.getElementById('galCount').textContent=(t==='all'?'Showing all ':'Showing ')+n+(n===1?' photo':' photos');
+  });
 
   /* Enquiry form. With FORM_ENDPOINT empty, it only prepares text to copy or email and sends nothing.
      Paste a Formspree endpoint (https://formspree.io/f/xxxxxxxx) below and the form sends the enquiry for real,
