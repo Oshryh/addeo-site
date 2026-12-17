@@ -17,6 +17,7 @@
   --navy:#16263a;
   --paper:#eef1f4;
   --amber:#e8992b;
+  --alert:#c8281c;
   --line:#c9d1da;
   --muted:#4d5b6b;
   --white:#ffffff;
@@ -288,6 +289,46 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
 .fbrand p{max-width:36ch}
 .legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem}
 @media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+
+/* Emergency call-out. Red is used only for this, so it reads as "urgent" everywhere it appears. */
+.btn.sos{white-space:nowrap;background:var(--alert);border-color:var(--alert);color:var(--white)}
+.btn.sos:hover{background:var(--white);border-color:var(--white);color:var(--alert)}
+.btn.sos svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.sos .m{display:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5a4a;margin-right:8px;vertical-align:middle;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,90,74,.7)}70%,100%{box-shadow:0 0 0 10px rgba(255,90,74,0)}}
+.topbar .live{color:var(--white)}
+.topbar .live b{font-weight:600}
+header.site .btn.sos{padding:12px 18px;font-size:.95rem}
+nav.main a.sos-link{color:var(--alert);font-weight:700}
+@media (max-width:960px){header.site .btn.sos{display:inline-flex}header.site .wrap{gap:12px}}
+@media (max-width:560px){.btn.sos .d{display:none}.btn.sos .m{display:inline}.brand b{font-size:1.2rem;letter-spacing:.08em}.brand img{width:40px;height:40px}header.site .btn.sos{padding:11px 14px}}
+
+.sos-hero{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px);padding:18px 22px;background:rgba(200,40,28,.16);border:1px solid rgba(255,120,105,.4);border-left:6px solid #ff5a4a}
+.sos-hero .txt{flex:1 1 340px}
+.sos-hero b{display:block;font:800 clamp(1.3rem,2.8vw,1.9rem)/1.1 var(--display);font-stretch:78%;text-transform:uppercase;letter-spacing:.01em}
+.sos-hero .sub{display:block;color:#d5dce5;margin-top:6px}
+
+.sos-sec{background:var(--white);border-top:6px solid var(--alert)}
+.sos-sec .sec-head .mono{color:var(--alert)}
+.sos-sec .sec-head .mono::before{background:var(--alert)}
+.sos-call{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:20px}
+.sos-call .btn{font-size:1.15rem;padding:18px 28px}
+.sos-call small{color:var(--muted);font-size:.9rem}
+.sos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sos-card{padding:24px 24px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sos-card svg{width:34px;height:34px;fill:none;stroke:var(--alert);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.sos-card h3{font-size:1.5rem;text-transform:uppercase;margin-bottom:8px}
+.sos-card p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.sos-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sos-grid{grid-template-columns:1fr}}
+.sos-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(32px,5vw,56px)}
+.sos-steps .step{border-top-color:var(--alert)}
+.sos-steps .step .mono{color:var(--alert)}
+@media (max-width:900px){.sos-steps{grid-template-columns:1fr 1fr;gap:12px 24px}}
+@media (max-width:520px){.sos-steps{grid-template-columns:1fr}}
+.sos-note{margin-top:clamp(28px,4vw,44px);padding:18px 22px;background:var(--paper);border-left:6px solid var(--ink);font-size:.98rem;max-width:80ch}
+.sos-note b{font-weight:600}
 </style>
 </head>
 <body>
@@ -295,8 +336,8 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
 
 <div class="topbar">
   <div class="wrap">
-    <span>10 Boone Street, London, UK</span>
-    <span><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a> &nbsp;·&nbsp; <a href="tel:+447470939504">+44 7470 939504</a></span>
+    <span class="live"><i class="dot" aria-hidden="true"></i><b>Emergency call-out, 24 hours, 7 days a week:</b> <a href="tel:+447470939504">+44 7470 939504</a></span>
+    <span>10 Boone Street, London, UK &nbsp;·&nbsp; <a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></span>
   </div>
 </div>
 
@@ -307,12 +348,14 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
       <ul>
         <li><a href="#approach">Approach</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a class="sos-link" href="#emergency">Emergency</a></li>
         <li><a href="#why">Why Addeo</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="btn sos" href="tel:+447470939504" aria-label="Call our 24/7 emergency line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="d">Emergency 24/7</span><span class="m">Call 24/7</span></a>
     <a class="btn dark" href="#contact">Get a quote</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
@@ -339,6 +382,11 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
       </div>
     </div>
 
+    <div class="sos-hero">
+      <div class="txt"><b><i class="dot" aria-hidden="true"></i>Burst pipe? Power out? Heating or A/C down?</b><span class="sub">We attend emergencies 24 hours a day, 7 days a week. Call, and we send an engineer.</span></div>
+      <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +44 7470 939504</a>
+    </div>
+
     <div class="panels" aria-label="The five trades Addeo covers">
       <a class="panel" href="#s-construction"><img src="img/panel-construction.jpg" alt="A builder fixing timber roof joists" width="351" height="530"><span><i class="mono" style="font-style:normal">S-01</i><strong>House construction</strong></span></a>
       <a class="panel" href="#s-plumbing"><img src="img/panel-plumbing.jpg" alt="A plumber working on waste pipes under a sink" width="318" height="530"><span><i class="mono" style="font-style:normal">P-01</i><strong>Plumbing</strong></span></a>
@@ -355,6 +403,41 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
     </div>
   </div>
 </div>
+
+<!-- EMERGENCY -->
+<section class="sos-sec" id="emergency">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Emergency call-out</p>
+      <h2>Something has gone wrong? Call now. We are on call 24/7.</h2>
+      <div>
+        <p>Burst pipes, power cuts, failed heating and break-ins do not wait for office hours, and neither do we. One call gets an engineer on the way. The same team can make it safe tonight and repair it properly afterwards, so you are not chasing a different contractor for each part of the fix.</p>
+        <div class="sos-call">
+          <a class="btn sos" href="tel:+447470939504"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +44 7470 939504</a>
+          <small>Any hour, any day of the week</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="sos-grid">
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><h3>Burst pipe or leak</h3><p>Water through a ceiling, a split pipe or a failed tank. We stop the flow and limit the damage.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0"/></svg><h3>Blocked drain or overflow</h3><p>Backed-up toilets, flooding gullies and drains that will not clear.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Power loss or electrical fault</h3><p>Tripping circuits, dead sockets, burning smells and full outages. We find the fault and make it safe.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg><h3>Heating or cooling failure</h3><p>No heating in winter, no air conditioning in a heatwave, or a dead unit in a shop or office.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M12 3v18M4 12h16"/></svg><h3>Break-in or storm damage</h3><p>Smashed windows, damaged doors and storm-hit roofs. We secure and board up, then repair.</p></div>
+      <div class="sos-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><h3>Shop or office out of action</h3><p>Faulty shutters, lighting or fittings that stop you trading. We get you open again.</p></div>
+    </div>
+
+    <div class="sos-steps">
+      <div class="step"><span class="mono">1 · Call</span><h3>Any hour</h3><p>Phone the emergency line. Tell us what has happened and where you are.</p></div>
+      <div class="step"><span class="mono">2 · Make safe</span><h3>We talk you through it</h3><p>We tell you what to switch off or isolate while an engineer is on the way.</p></div>
+      <div class="step"><span class="mono">3 · Attend</span><h3>Engineer on site</h3><p>We stop the problem, secure the property and explain what has to be repaired.</p></div>
+      <div class="step"><span class="mono">4 · Repair</span><h3>One team, start to finish</h3><p>If the damage needs building, plumbing, electrical or fit-out work, we do it all and you deal with one company.</p></div>
+    </div>
+
+    <p class="sos-note"><b>Smell gas?</b> Leave the property, do not touch switches, and call the National Gas Emergency Service on 0800 111 999. <b>Fire, or anyone in danger?</b> Call 999 first.</p>
+  </div>
+</section>
 
 <!-- APPROACH + PROGRAMME BUILDER -->
 <section id="approach">
@@ -576,12 +659,16 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
     <div class="grid">
       <figure>
         <img src="img/sockets.jpg" alt="An electrician fitting sockets on a kitchen wall" width="800" height="592" loading="lazy">
-        <div class="call"><small>Call any time</small><a href="tel:+447470939504">+44 7470 939504</a></div>
+        <div class="call"><small>Emergency line, 24/7</small><a href="tel:+447470939504">+44 7470 939504</a></div>
       </figure>
       <div>
         <p class="mono" style="color:var(--muted);margin-bottom:12px">05 · Questions</p>
         <h2>Frequently asked questions</h2>
         <details open>
+          <summary>Do you do emergency call-outs?</summary>
+          <p>Yes. Our emergency line is answered 24 hours a day, 7 days a week, for plumbing, electrical, heating and cooling failures and for break-in or storm damage. Call +44 7470 939504 and we will send an engineer.</p>
+        </details>
+        <details>
           <summary>How do I get a quote for my project?</summary>
           <p>We offer free consultations and estimates. Contact us with details about your project, and we'll schedule a site visit to provide an accurate quote.</p>
         </details>
@@ -614,7 +701,8 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
           <div><dt class="mono">Office</dt><dd>10 Boone Street, London, UK</dd></div>
           <div><dt class="mono">Email</dt><dd><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></dd></div>
           <div><dt class="mono">Phone</dt><dd><a href="tel:+447470939504">+44 7470 939504</a></dd></div>
-          <div><dt class="mono">Hours</dt><dd>Mon–Fri 8 am – 5 pm<br>Sat–Sun 8 am – 2 pm</dd></div>
+          <div><dt class="mono">Emergency</dt><dd><b>24 hours, 7 days a week</b><br>Call the number above</dd></div>
+          <div><dt class="mono">Office hours</dt><dd>Mon–Fri 8 am – 5 pm<br>Sat–Sun 8 am – 2 pm</dd></div>
         </dl>
       </div>
 
@@ -639,7 +727,7 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
         <label for="f-msg">Project details<textarea id="f-msg" name="message" placeholder="What are you planning, where is it, and when would you like to start?"></textarea></label>
         <p class="fine" id="formErr" role="alert" hidden></p>
         <button class="btn" type="submit">Prepare my enquiry</button>
-        <p class="fine">We reply during office hours. You can also call or email us directly.</p>
+        <p class="fine">We reply to enquiries during office hours. <b>Emergency? Do not use this form. Call +44 7470 939504, any time.</b></p>
 
         <div class="ready" id="ready" hidden>
           <h3>Your enquiry is ready</h3>
@@ -662,7 +750,7 @@ footer.site{background:#0b131d;color:#aab6c3;padding-block:48px 28px;font-size:.
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand"><img src="img/logo.png" alt="" width="56" height="56"><p>Addeo provides professional construction, electrical, plumbing and air-conditioning services, delivering reliable, energy-efficient solutions for residential and commercial projects.</p></div>
-      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#s-construction">House construction</a></li><li><a href="#s-plumbing">Plumbing and drainage</a></li><li><a href="#s-electrical">Electrical</a></li><li><a href="#s-hvac">HVAC</a></li><li><a href="#s-shopfit">Shop fitting</a></li><li><a href="#emergency">Emergency call-out 24/7</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#why">Why Addeo</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>10 Boone Street, London, UK</li><li><a href="mailto:info@addeo.co.uk">info@addeo.co.uk</a></li><li><a href="tel:+447470939504">+44 7470 939504</a></li></ul></div>
     </div>
